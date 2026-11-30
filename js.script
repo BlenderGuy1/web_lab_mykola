@@ -1,3 +1,11 @@
+/* =========================================
+   script.js
+   1) Бургер-меню
+   2) Валідація форми бронювання
+   3) Модальне вікно успішної відправки
+   ========================================= */
+
+/* ---------- 1. Бургер-меню ---------- */
 (() => {
   const header = document.querySelector('.header');
   const panel = header && header.querySelector('.nav-mobile');
@@ -52,48 +60,144 @@
   });
 })();
 
-const bookingForm = document.querySelector('#booking .form');
+/* ---------- 2–3. Форма бронювання і модальне вікно ---------- */
+(() => {
+  'use strict';
 
-if (bookingForm) {
-  const fields = [
+  const bookingForm = document.querySelector('#booking .form');
+  if (!bookingForm) return;
+
+  // Вимикаємо стандартні підказки браузера, щоб працювали наші повідомлення
+  bookingForm.noValidate = true;
+
+  /* ----- Регулярні вирази ----- */
+  // Базова перевірка структури пошти та дозволених доменних зон (TLD)
+  const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|ua|net|org|edu|gov|io|me|info|biz|co|pl|de|uk|eu|us|ca|fr|it|es|cz|sk)$/;
+  // Український номер: +380 і рівно 9 цифр
+  const phoneRegex = /^\+380\d{9}$/;
+  // Часті одруківки в популярних поштових сервісах
+  const emailTypos = ['gmal.com', 'gmial.com', 'gmaill.com', 'gmail.con', 'ukr.nte', 'i.au'];
+
+  /* ----- Опис полів і правил ----- */
+  const fieldConfigs = [
     {
-      input: document.getElementById('booking-name'),
-      error: document.getElementById('name-error'),
-      validate: (el) => el.value.trim().length > 0 ? '' : 'Введіть ваше ім\'я'
-    },
-    {
-      input: document.getElementById('booking-email'),
-      error: document.getElementById('email-error'),
+      id: 'booking-name',
+      errorId: 'name-error',
       validate: (el) => {
         const val = el.value.trim();
-        if (!val) return 'Введіть електронну пошту';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return 'Неправильний формат електронної пошти';
+        if (!val) return 'Введіть ваше ім’я';
+        if (val.length < 2) return 'Ім’я повинно містити мінімум 2 символи.';
         return '';
       }
     },
     {
-      input: document.getElementById('booking-phone'),
-      error: document.getElementById('phone-error'),
+      id: 'booking-email',
+      errorId: 'email-error',
+      validate: (el) => {
+        const val = el.value.trim().toLowerCase();
+        if (!val) return 'Введіть електронну пошту';
+        if (!emailRegex.test(val)) {
+          return 'Неправильний формат або неіснуючий домен пошти (напр. name@gmail.com)';
+        }
+        if (emailTypos.includes(val.split('@')[1])) {
+          return 'Можливо, ви зробили помилку в назві поштового сервісу';
+        }
+        return '';
+      }
+    },
+    {
+      id: 'booking-phone',
+      errorId: 'phone-error',
       validate: (el) => {
         const val = el.value.trim();
         if (!val) return 'Введіть номер телефону';
-        if (!/^\+380[0-9]{9}$/.test(val)) return 'Неправильний формат. Введіть +380 та 9 цифр';
+        if (!phoneRegex.test(val)) return 'Неправильний формат. Введіть +380 та 9 цифр';
         return '';
       }
     },
     {
-      input: document.getElementById('booking-message'),
-      error: document.getElementById('message-error'),
-      validate: (el) => el.value.trim().length > 0 ? '' : 'Напишіть, який маршрут вас цікавить'
+      id: 'booking-message',
+      errorId: 'message-error',
+      validate: (el) => {
+        const val = el.value.trim();
+        if (!val) return 'Напишіть, який маршрут вас цікавить';
+        if (val.length < 4) return 'Повідомлення повинно містити мінімум 4 символа.';
+        return '';
+      }
     },
     {
-      input: document.getElementById('booking-consent'),
-      error: document.getElementById('consent-error'),
-      validate: (el) => el.checked ? '' : 'Необхідно погодитися на обробку персональних даних'
+      id: 'booking-consent',
+      errorId: 'consent-error',
+      validate: (el) => (el.checked ? '' : 'Необхідно погодитися на обробку персональних даних')
     }
   ];
 
-  // Авторозширення поля повідомлення до 180px (далі працює невидима прокрутка)
+  /* ----- Збираємо поля; відсутні в HTML пропускаємо, а не ламаємо скрипт ----- */
+  const fields = [];
+  fieldConfigs.forEach((config) => {
+    const input = document.getElementById(config.id);
+    if (!input) {
+      console.warn(`Форма бронювання: не знайдено елемент #${config.id}`);
+      return;
+    }
+    const error =
+      document.getElementById(config.errorId) ||
+      (input.closest('div') && input.closest('div').querySelector('.field__error'));
+
+    if (error && error.id) input.setAttribute('aria-describedby', error.id);
+
+    fields.push({ input, error, validate: config.validate, touched: false });
+  });
+
+  /* ----- Перевірка одного поля ----- */
+  function checkField(field) {
+    const message = field.validate(field.input);
+
+    if (field.error) field.error.textContent = message;
+
+    field.input.classList.toggle('is-invalid', Boolean(message));
+    field.input.classList.toggle('is-valid', !message);
+    field.input.setAttribute('aria-invalid', message ? 'true' : 'false');
+
+    return !message;
+  }
+
+  function resetStates() {
+    fields.forEach((field) => {
+      field.touched = false;
+      field.input.classList.remove('is-invalid', 'is-valid');
+      field.input.removeAttribute('aria-invalid');
+      if (field.error) field.error.textContent = '';
+    });
+  }
+
+  /* ----- Перевірка під час введення, після виходу з поля і для чекбокса ----- */
+  fields.forEach((field) => {
+    const isCheckbox = field.input.type === 'checkbox';
+
+    if (!isCheckbox) {
+      field.input.addEventListener('input', () => {
+        // Не показуємо помилку до першої взаємодії
+        if (field.touched || field.input.classList.contains('is-invalid')) {
+          checkField(field);
+        }
+      });
+    }
+
+    field.input.addEventListener('blur', () => {
+      field.touched = true;
+      checkField(field);
+    });
+
+    if (isCheckbox) {
+      field.input.addEventListener('change', () => {
+        field.touched = true;
+        checkField(field);
+      });
+    }
+  });
+
+  /* ----- Авторозширення поля повідомлення до 180px ----- */
   const messageTextarea = document.getElementById('booking-message');
   if (messageTextarea) {
     messageTextarea.addEventListener('input', () => {
@@ -102,33 +206,34 @@ if (bookingForm) {
     });
   }
 
-  function checkField(field) {
-    const message = field.validate(field.input);
-    field.error.textContent = message;
-    if (message) {
-      field.input.classList.add('is-invalid');
-      return false;
-    } else {
-      field.input.classList.remove('is-invalid');
-      return true;
-    }
+  /* ----- Модальне вікно успішної відправки ----- */
+  const successBanner = document.getElementById('form-success');
+  const modalCloseBtn = successBanner ? successBanner.querySelector('.modal__close') : null;
+  const modalOverlay = successBanner ? successBanner.querySelector('.modal__overlay') : null;
+  let previousFocus = null;
+
+  function closeSuccessModal() {
+    if (!successBanner || successBanner.hidden) return;
+    successBanner.hidden = true;
+    if (previousFocus) previousFocus.focus();
   }
 
-  fields.forEach((field) => {
-    const eventType = field.input.type === 'checkbox' ? 'change' : 'input';
-    field.input.addEventListener(eventType, () => {
-      if (field.input.classList.contains('is-invalid')) {
-        checkField(field);
-      }
-    });
-  });
+  if (successBanner) {
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeSuccessModal);
+    if (modalOverlay) modalOverlay.addEventListener('click', closeSuccessModal);
 
-  const successBanner = document.getElementById('form-success');
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !successBanner.hidden) closeSuccessModal();
+    });
+  }
+
+  /* ----- Відправка форми ----- */
   const submitBtn = bookingForm.querySelector('button[type="submit"]');
 
   bookingForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
+    // Перевіряємо всі поля по черзі й ставимо фокус на першому з помилкою
     for (const field of fields) {
       if (!checkField(field)) {
         if (successBanner) successBanner.hidden = true;
@@ -137,42 +242,30 @@ if (bookingForm) {
       }
     }
 
-    const userName = document.getElementById('booking-name').value.trim();
-    const userEmail = document.getElementById('booking-email').value.trim();
-    const userPhone = document.getElementById('booking-phone').value.trim();
-    const userMessage = document.getElementById('booking-message').value.trim();
+    // Дані заявки, готові до відправки на сервер
+    const data = Object.fromEntries(new FormData(bookingForm));
 
-    const originalBtnText = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Надсилання заявки...';
+    const originalBtnText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Надсилання заявки...';
+    }
     if (successBanner) successBanner.hidden = true;
 
-setTimeout(() => {
+    setTimeout(() => {
       bookingForm.reset();
+      resetStates();
       if (messageTextarea) messageTextarea.style.height = '';
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
 
       if (successBanner) {
-        const shortMessage = userMessage.length > 20
-          ? userMessage.slice(0, 90).trim() + '...'
-          : userMessage;
-
-        successBanner.innerHTML = `
-          <span class="form__success-title"></span>
-          <div class="form__success-contacts"></div>
-          <div class="form__success-message"></div>
-        `;
-
-        successBanner.querySelector('.form__success-title').textContent = `✓ Заявку успішно прийнято, ${userName}!`;
-        successBanner.querySelector('.form__success-contacts').innerHTML = `<strong>Контакти:</strong> ${userPhone} • ${userEmail}`;
-        
-        const msgEl = successBanner.querySelector('.form__success-message');
-        msgEl.innerHTML = '<strong>Запит:</strong> ';
-        msgEl.append(document.createTextNode(shortMessage));
-
+        previousFocus = document.activeElement;
         successBanner.hidden = false;
+        if (modalCloseBtn) modalCloseBtn.focus();
       }
     }, 800);
   });
-}
+})();

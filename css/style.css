@@ -646,3 +646,87 @@ textarea.field__control::-webkit-scrollbar-thumb {
   background: var(--em);
   border-radius: 6px;
 }
+
+
+
+
+
+
+
+
+
+
+
+/* Modal window */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.modal__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  background: #F1F5F9;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  color: #15803D;
+}
+
+.modal__title {
+  margin-bottom: 16px;
+  color: #15803D;
+  font-size: 24px;
+}
+
+.modal__description {
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.modal__close {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #15803D;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.modal__close:hover {
+  background: #166534;
+}
+
+.modal__close:focus-visible {
+  outline: 3px solid #15803D;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .modal__content {
+    padding: 24px 20px;
+  }
+
+  .modal__title {
+    font-size: 20px;
+  }
+}

@@ -18,7 +18,9 @@
   media="print" 
   onload="this.media='all'">
 
-
+<!--
+  <script src="validation.js" defer></script> 
+-->
   <script src="js.script" defer></script>
 </head>
 
@@ -341,67 +343,201 @@
 
 
 
-    <!-- Booking lead capture -->
-    <section id="booking" class="section" aria-labelledby="booking-title">
-      <div class="cta">
-        <div class="cta__card">
-          <div class="cta__head">
-            <p class="eyebrow">Час вирушати</p>
-            <h2 id="booking-title" class="section__title">Твоя наступна історія починається в Карпатах</h2>
-            <p class="cta__lead">Залиш контактні дані, щоб обговорити маршрут і спланувати свою пригоду.</p>
-          </div>
+   <!-- Booking lead capture -->
+<section id="booking" class="section" aria-labelledby="booking-title">
+  <div class="cta">
+    <div class="cta__card">
+      <div class="cta__head">
+        <p class="eyebrow">Час вирушати</p>
 
-              <form action="#" method="post" class="form" novalidate>            
-                <div class="form__full">
+        <h2 id="booking-title" class="section__title">
+          Твоя наступна історія починається в Карпатах
+        </h2>
 
-                
-              <label for="booking-name" class="field__label">Твоє ім'я</label>
-              <input id="booking-name" name="name" type="text" autocomplete="name" required placeholder="Як до тебе звертатися?" class="field__control">
-              <span id="name-error" class="field__error" aria-live="polite"></span>
-            </div>
-            <div>
+        <p class="cta__lead">
+          Залиш контактні дані, щоб обговорити маршрут і спланувати свою пригоду.
+        </p>
+      </div>
 
-              <label for="booking-email" class="field__label">Електронна пошта</label>
-              <input id="booking-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com" class="field__control">
-              <span id="email-error" class="field__error" aria-live="polite"></span>
-            </div>
+      <form action="#" method="post" class="form" novalidate>
+
+        <!-- Ім'я -->
+        <div class="form__full">
+          <label for="booking-name" class="field__label">
+            Твоє ім'я
+          </label>
+
+          <input
+            id="booking-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            placeholder="Як до тебе звертатися?"
+            class="field__control"
+            aria-describedby="name-error"
+          >
+
+          <span
+            id="name-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="booking-email" class="field__label">
+            Електронна пошта
+          </label>
+
+          <input
+            id="booking-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder="name@example.com"
+            class="field__control"
+            aria-describedby="email-error"
+          >
+
+          <span
+            id="email-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Телефон -->
+        <div>
+          <label for="booking-phone" class="field__label">
+            Номер телефону
+          </label>
+
+          <input
+            id="booking-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+            maxlength="13"
+            pattern="^\+380\d{9}$"
+            placeholder="+380XXXXXXXXX"
+            class="field__control"
+            title="Введіть номер у форматі +380XXXXXXXXX"
+            aria-describedby="phone-error"
+          >
+
+          <span
+            id="phone-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Повідомлення -->
+        <div class="form__full">
+          <label for="booking-message" class="field__label">
+            Який маршрут тебе цікавить?
+          </label>
+
+          <textarea
+            id="booking-message"
+            name="message"
+            rows="3"
+            placeholder="Наприклад, хочу піднятися на Говерлу..."
+            class="field__control"
+            aria-describedby="message-error"
+          ></textarea>
+
+          <span
+            id="message-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Згода на обробку даних -->
+        <div class="form__full form__consent">
+          <input
+            id="booking-consent"
+            name="consent"
+            type="checkbox"
+            required
+            class="form__checkbox"
+            aria-describedby="consent-error"
+          >
+
+          <label
+            for="booking-consent"
+            class="form__consent-label"
+          >
+            Я погоджуюся на обробку персональних даних та приймаю умови бронювання
+          </label>
+
+          <span
+            id="consent-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Кнопка надсилання -->
+        <div class="form__full">
+          <button
+            type="submit"
+            class="btn btn--lg btn--block"
+          >
+            Надіслати заявку
+          </button>
+
+          <p class="form__note">
+            Надсилання форми через поштовий клієнт. Для повноцінного онлайн-бронювання потрібне підключення серверної обробки.
+          </p>
+        </div>
+
+      </form>
+
+      <!-- Модальне вікно успішного надсилання -->
+      <div
+        id="form-success"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-description"
+        hidden
+      >
+        <div class="modal__overlay"></div>
+
+        <div class="modal__content">
+          <h2 id="modal-title" class="modal__title">
+            Дякуємо!
+          </h2>
+
+          <p id="modal-description" class="modal__description">
+            Форма успішно пройшла клієнтську валідацію.
+            Це демонстрація успішного надсилання.
+          </p>
+
+          <button
+            type="button"
+            class="modal__close"
+          >
+            Закрити
+          </button>
+        </div>
+      </div>
+
+    </div>
+</section>
 
 
-            <div>
-  <label for="booking-phone" class="field__label">Номер телефону</label>
-  <input 
-    id="booking-phone" 
-    name="phone" 
-    type="tel" 
-    autocomplete="tel" 
-    required 
-
-    maxlength="13" 
-    placeholder="+380XXXXXXXXX" 
-    class="field__control">
-  <span id="phone-error" class="field__error" aria-live="polite"></span>
-
-</div>
-
-            <div class="form__full">
-              <label for="booking-message" class="field__label">Який маршрут тебе цікавить?</label>
-              <textarea id="booking-message" name="message" rows="3" placeholder="Наприклад, хочу піднятися на Говерлу..." class="field__control"></textarea>
-              <span id="message-error" class="field__error" aria-live="polite"></span>
-            </div>
-
-            <div class="form__full form__consent">
-              <input id="booking-consent" name="consent" type="checkbox" required class="form__checkbox">
-              <label for="booking-consent" class="form__consent-label">Я погоджуюся на обробку персональних даних та приймаю умови бронювання</label>
-              <span id="consent-error" class="field__error" aria-live="polite"></span>
-            </div>
 
 
 
-            <div class="form__full">
-              <button type="submit" class="btn btn--lg btn--block">Надіслати заявку</button>
-              <p class="form__note">Надсилання форми через поштовий клієнт. Для повноцінного онлайн-бронювання потрібне підключення серверної обробки.</p>
-            </div>
-            <div id="form-success" class="form__full form__success" role="status" aria-live="polite" hidden></div>
+
           </form>
         </div>
       </div>
