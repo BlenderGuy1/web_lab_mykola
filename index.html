@@ -336,6 +336,11 @@
       </div>
     </section>
 
+
+
+
+
+
     <!-- Booking lead capture -->
     <section id="booking" class="section" aria-labelledby="booking-title">
       <div class="cta">
@@ -345,32 +350,70 @@
             <h2 id="booking-title" class="section__title">Твоя наступна історія починається в Карпатах</h2>
             <p class="cta__lead">Залиш контактні дані, щоб обговорити маршрут і спланувати свою пригоду.</p>
           </div>
-          <form action="mailto:info@example.com" method="post" enctype="text/plain" class="form">
-            <div class="form__full">
+
+              <form action="#" method="post" class="form" novalidate>            
+                <div class="form__full">
+
+                
               <label for="booking-name" class="field__label">Твоє ім'я</label>
               <input id="booking-name" name="name" type="text" autocomplete="name" required placeholder="Як до тебе звертатися?" class="field__control">
+              <span id="name-error" class="field__error" aria-live="polite"></span>
             </div>
             <div>
+
               <label for="booking-email" class="field__label">Електронна пошта</label>
               <input id="booking-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com" class="field__control">
+              <span id="email-error" class="field__error" aria-live="polite"></span>
             </div>
+
+
             <div>
-              <label for="booking-phone" class="field__label">Номер телефону</label>
-              <input id="booking-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380..." class="field__control">
-            </div>
+  <label for="booking-phone" class="field__label">Номер телефону</label>
+  <input 
+    id="booking-phone" 
+    name="phone" 
+    type="tel" 
+    autocomplete="tel" 
+    required 
+
+    maxlength="13" 
+    placeholder="+380XXXXXXXXX" 
+    class="field__control">
+  <span id="phone-error" class="field__error" aria-live="polite"></span>
+
+</div>
+
             <div class="form__full">
               <label for="booking-message" class="field__label">Який маршрут тебе цікавить?</label>
               <textarea id="booking-message" name="message" rows="3" placeholder="Наприклад, хочу піднятися на Говерлу..." class="field__control"></textarea>
+              <span id="message-error" class="field__error" aria-live="polite"></span>
             </div>
+
+            <div class="form__full form__consent">
+              <input id="booking-consent" name="consent" type="checkbox" required class="form__checkbox">
+              <label for="booking-consent" class="form__consent-label">Я погоджуюся на обробку персональних даних та приймаю умови бронювання</label>
+              <span id="consent-error" class="field__error" aria-live="polite"></span>
+            </div>
+
+
+
             <div class="form__full">
               <button type="submit" class="btn btn--lg btn--block">Надіслати заявку</button>
               <p class="form__note">Надсилання форми через поштовий клієнт. Для повноцінного онлайн-бронювання потрібне підключення серверної обробки.</p>
             </div>
+            <div id="form-success" class="form__full form__success" role="status" aria-live="polite" hidden></div>
           </form>
         </div>
       </div>
     </section>
 
+
+
+
+
+
+
+    
   </main>
 
   <!-- Footer -->

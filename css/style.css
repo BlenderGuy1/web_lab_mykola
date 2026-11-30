@@ -525,3 +525,124 @@ button, input, textarea { font: inherit; color: inherit; }
     margin-top: 8px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+.field__error {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: #f87171;
+  min-height: 1.2em;
+}
+
+.field__control.is-invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+}
+
+
+
+.form__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.form__checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--em);
+  cursor: pointer;
+}
+
+.form__consent-label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+
+
+
+.form__checkbox.is-invalid {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+.form__success {
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px 20px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 14px;
+  background: rgba(5, 150, 105, 0.14);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.form__success-message {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.form__success-title {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--em-light);
+  font-weight: 700;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+
+
+
+
+
+
+
+
+
+textarea.field__control {
+  resize: none;
+  max-height: 180px;
+  overflow-y: auto; /* Дозволяє крутити текст коліщатком миші всередині поля */
+  scrollbar-width: none; /* Повністю ховає смугу прокрутки у Firefox */
+  -ms-overflow-style: none; /* Ховає смугу прокрутки у Edge/IE */
+}
+
+textarea.field__control::-webkit-scrollbar {
+  display: none; /* Повністю ховає смугу прокрутки у Chrome, Safari, Opera */
+}
+
+textarea.field__control::-webkit-scrollbar {
+  width: 6px;
+}
+
+textarea.field__control::-webkit-scrollbar-track {
+  background: rgba(2, 6, 23, 0.5);
+  border-radius: 6px;
+}
+
+textarea.field__control::-webkit-scrollbar-thumb {
+  background: var(--em);
+  border-radius: 6px;
+}
