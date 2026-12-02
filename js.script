@@ -80,16 +80,32 @@
 
   /* ----- Опис полів і правил ----- */
   const fieldConfigs = [
-    {
-      id: 'booking-name',
-      errorId: 'name-error',
-      validate: (el) => {
-        const val = el.value.trim();
-        if (!val) return 'Введіть ваше ім’я';
-        if (val.length < 2) return 'Ім’я повинно містити мінімум 2 символи.';
-        return '';
-      }
-    },
+   {
+  id: 'booking-name',
+  errorId: 'name-error',
+  validate: (el) => {
+    const val = el.value.trim();
+
+    // Дозволені українські та англійські літери,
+    // пробіл, дефіс і апостроф
+    const usernameRegex = /^[A-Za-zА-Яа-яІіЇїЄєҐґ\s'’\-]+$/;
+
+    if (!val) {
+      return 'Введіть ваше ім’я';
+    }
+
+    if (val.length < 2) {
+      return 'Ім’я повинно містити мінімум 2 символи.';
+    }
+
+    if (!usernameRegex.test(val)) {
+      return 'Лише літери, пробіл, дефіс або апостроф.';
+    }
+
+    return '';
+  }
+},
+
     {
       id: 'booking-email',
       errorId: 'email-error',
