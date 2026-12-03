@@ -285,3 +285,111 @@
     }, 800);
   });
 })();
+
+
+
+
+
+
+
+
+/* =====================================================
+   SWIPER — СЛАЙДЕР ВІДГУКІВ
+   ===================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const reviewsSlider = document.querySelector('.reviews-slider');
+
+  if (!reviewsSlider || typeof Swiper === 'undefined') {
+    return;
+  }
+
+  new Swiper(reviewsSlider, {
+    loop: true,
+
+    slidesPerView: 1,
+    spaceBetween: 20,
+
+    speed: 800,
+
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+
+    navigation: {
+      nextEl: '.reviews-button--next',
+      prevEl: '.reviews-button--prev',
+    },
+
+    pagination: {
+      el: '.reviews-pagination',
+      clickable: true,
+    },
+
+    breakpoints: {
+      768: {
+        slidesPerView: 2,
+        spaceBetween: 20,
+      },
+
+      1024: {
+        slidesPerView: 3,
+        spaceBetween: 25,
+      },
+    },
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   ГАЛЕРЕЯ ФОТОГРАФІЙ ТУРІВ
+   ========================================= */
+
+
+/* =====================================================
+   FANCYBOX 5 — ГАЛЕРЕЯ ФОТОГРАФІЙ ТУРІВ
+   ===================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof Fancybox === 'undefined') {
+    console.error('Fancybox не завантажився. Перевір підключення бібліотеки.');
+    return;
+  }
+
+  Fancybox.bind('[data-fancybox]', {
+    animated: true,
+    showClass: 'f-fadeIn',
+    hideClass: 'f-fadeOut',
+
+    Images: {
+      zoom: true,
+    },
+
+    Thumbs: {
+      autoStart: true,
+    },
+
+    Toolbar: {
+      display: {
+        left: ['infobar'],
+        middle: [],
+        right: ['iterateZoom', 'slideshow', 'thumbs', 'close'],
+      },
+    },
+  });
+});
+
+
+
+
