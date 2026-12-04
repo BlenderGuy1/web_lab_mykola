@@ -728,199 +728,383 @@
       </div>
     </section>
 
+
+
+
     <!-- Booking lead capture -->
-    <section id="booking" class="section" aria-labelledby="booking-title">
-      <div class="cta">
-        <div class="cta__card">
+<!-- Booking: калькулятор + контактна форма -->
+<section id="booking" class="section" aria-labelledby="booking-title">
+  <div class="cta">
+    <div class="cta__card">
 
-          <div class="cta__head">
-            <p class="eyebrow">Час вирушати</p>
+      <div class="cta__head">
+        <p class="eyebrow">Час вирушати</p>
 
-            <h2 id="booking-title" class="section__title">
-              Твоя наступна історія починається в Карпатах
-            </h2>
+        <h2 id="booking-title" class="section__title">
+          Твоя наступна історія починається в Карпатах
+        </h2>
 
-            <p class="cta__lead">
-              Залиш контактні дані, щоб обговорити маршрут і спланувати свою пригоду.
-            </p>
-          </div>
+        <p class="cta__lead">
+          Розрахуй вартість свого походу та залиш заявку,
+          щоб спланувати свою пригоду.
+        </p>
+      </div>
 
-          <form action="#" method="post" class="form" novalidate>
+      <!-- Одна форма на все: калькулятор + контакти -->
+      <form action="#" method="post" class="form" id="booking-form" novalidate>
 
-            <!-- Ім'я -->
-            <div class="form__full">
-              <label for="booking-name" class="field__label">
-                Твоє ім'я
-              </label>
+        <!-- ПАРАМЕТРИ ТУРУ -->
+        <div class="form__full">
+          <h3 class="form__subtitle">Параметри подорожі</h3>
+          <p class="form__description">
+            Обери кількість учасників і тривалість походу.
+          </p>
+        </div>
 
-              <input
-                id="booking-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                required
-                placeholder="Як до тебе звертатися?"
-                class="field__control"
-                aria-describedby="name-error"
-              >
+        <!-- Кількість учасників -->
+        <div>
+          <label for="booking-participants" class="field__label">
+            Кількість учасників
+          </label>
 
-              <span
-                id="name-error"
-                class="field__error"
-                aria-live="polite"
-              ></span>
-            </div>
-
-            <!-- Email -->
-            <div>
-              <label for="booking-email" class="field__label">
-                Електронна пошта
-              </label>
-
-              <input
-                id="booking-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-                placeholder="name@example.com"
-                class="field__control"
-                aria-describedby="email-error"
-              >
-
-              <span
-                id="email-error"
-                class="field__error"
-                aria-live="polite"
-              ></span>
-            </div>
-
-            <!-- Телефон -->
-            <div>
-              <label for="booking-phone" class="field__label">
-                Номер телефону
-              </label>
-
-              <input
-                id="booking-phone"
-                name="phone"
-                type="tel"
-                autocomplete="tel"
-                required
-                maxlength="13"
-                pattern="^\+380\d{9}$"
-                placeholder="+380XXXXXXXXX"
-                class="field__control"
-                title="Введіть номер у форматі +380XXXXXXXXX"
-                aria-describedby="phone-error"
-              >
-
-              <span
-                id="phone-error"
-                class="field__error"
-                aria-live="polite"
-              ></span>
-            </div>
-
-            <!-- Повідомлення -->
-            <div class="form__full">
-              <label for="booking-message" class="field__label">
-                Який маршрут тебе цікавить?
-              </label>
-
-              <textarea
-                id="booking-message"
-                name="message"
-                rows="3"
-                placeholder="Наприклад, хочу піднятися на Говерлу..."
-                class="field__control"
-                aria-describedby="message-error"
-              ></textarea>
-
-              <span
-                id="message-error"
-                class="field__error"
-                aria-live="polite"
-              ></span>
-            </div>
-
-            <!-- Згода на обробку даних -->
-            <div class="form__full form__consent">
-              <input
-                id="booking-consent"
-                name="consent"
-                type="checkbox"
-                required
-                class="form__checkbox"
-                aria-describedby="consent-error"
-              >
-
-              <label
-                for="booking-consent"
-                class="form__consent-label"
-              >
-                Я погоджуюся на обробку персональних даних та приймаю умови бронювання
-              </label>
-
-              <span
-                id="consent-error"
-                class="field__error"
-                aria-live="polite"
-              ></span>
-            </div>
-
-            <!-- Кнопка надсилання -->
-            <div class="form__full">
-              <button
-                type="submit"
-                class="btn btn--lg btn--block"
-              >
-                Надіслати заявку
-              </button>
-
-              <p class="form__note">
-                Надсилання форми через поштовий клієнт. Для повноцінного онлайн-бронювання потрібне підключення серверної обробки.
-              </p>
-            </div>
-
-          </form>
-
-          <!-- Модальне вікно успішного надсилання -->
-          <div
-            id="form-success"
-            class="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-            aria-describedby="modal-description"
-            hidden
+          <input
+            id="booking-participants"
+            name="participants"
+            type="number"
+            min="1"
+            max="10"
+            step="1"
+            maxlength="2"
+            required
+            placeholder="Від 1 до 10"
+            class="field__control"
+            aria-describedby="participants-error"
           >
 
-            <div class="modal__overlay"></div>
+          <span
+            id="participants-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
 
-            <div class="modal__content">
-              <h2 id="modal-title" class="modal__title">
-                Дякуємо!
-              </h2>
+        <!-- Кількість днів -->
+        <div>
+          <label for="booking-days" class="field__label">
+            Кількість днів
+          </label>
 
-              <p id="modal-description" class="modal__description">
-                Форма успішно пройшла клієнтську валідацію.
-                Це демонстрація успішного надсилання.
-              </p>
+          <input
+            id="booking-days"
+            name="days"
+            type="number"
+            min="1"
+            max="5"
+            step="1"
+            maxlength="1"
+            required
+            placeholder="Від 1 до 5"
+            class="field__control"
+            aria-describedby="days-error"
+          >
 
-              <button
-                type="button"
-                class="modal__close"
+          <span
+            id="days-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- ДОДАТКОВІ ПОСЛУГИ -->
+        <div class="form__full">
+          <fieldset class="calculator__options">
+            <legend class="field__label">
+              Додаткові послуги
+            </legend>
+
+            <!-- Спорядження -->
+            <div class="calculator__option">
+              <input
+                id="booking-equipment"
+                name="equipment"
+                type="checkbox"
+                value="yes"
+                class="form__checkbox"
               >
-                Закрити
-              </button>
+
+              <label for="booking-equipment">
+                Прокат спорядження
+                <span>(+250 грн / учасник)</span>
+              </label>
             </div>
 
+            <!-- Трансфер -->
+            <div class="calculator__option">
+              <input
+                id="booking-transfer"
+                name="transfer"
+                type="checkbox"
+                value="yes"
+                class="form__checkbox"
+              >
+
+              <label for="booking-transfer">
+                Трансфер
+                <span>(+2000 грн / група)</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- РЕЗУЛЬТАТ КАЛЬКУЛЯТОРА -->
+        <div class="form__full calculator__result" id="calculator-result">
+
+          <h3 class="form__subtitle">
+            Результат розрахунку
+          </h3>
+
+          <p>
+            <span>Кількість учасників:</span>
+            <strong id="participants-result">—</strong>
+          </p>
+
+          <p>
+            <span>Кількість днів:</span>
+            <strong id="days-result">—</strong>
+          </p>
+
+          <p>
+            <span>Базова вартість (800 × N × D):</span>
+            <strong id="base-result">—</strong>
+          </p>
+
+          <p>
+            <span>Кількість гідів:</span>
+            <strong id="guides-result">—</strong>
+          </p>
+
+          <p>
+            <span>Прокат спорядження:</span>
+            <strong id="equipment-result">—</strong>
+          </p>
+
+          <p>
+            <span>Трансфер:</span>
+            <strong id="transfer-result">—</strong>
+          </p>
+
+          <p>
+            <span>Знижка:</span>
+            <strong id="discount-result">—</strong>
+          </p>
+
+          <div class="calculator__total">
+            <p>Загальна вартість туру</p>
+            <strong id="total-result">—</strong>
           </div>
 
         </div>
+
+        <!-- ПОВІДОМЛЕННЯ ПРО ПОМИЛКИ КАЛЬКУЛЯТОРА (лише один раз) -->
+        <div
+          class="form__full field__error"
+          id="calculator-error"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+        <!-- КОНТАКТНІ ДАНІ -->
+        <div class="form__full">
+          <h3 class="form__subtitle">Контактні дані</h3>
+          <p class="form__description">
+            Залиш свої контакти, щоб ми могли обговорити деталі подорожі.
+          </p>
+        </div>
+
+        <!-- Ім'я -->
+        <div class="form__full">
+          <label for="booking-name" class="field__label">
+            Твоє ім'я
+          </label>
+
+          <input
+            id="booking-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            placeholder="Як до тебе звертатися?"
+            class="field__control"
+            aria-describedby="name-error"
+          >
+
+          <span
+            id="name-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="booking-email" class="field__label">
+            Електронна пошта
+          </label>
+
+          <input
+            id="booking-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder="name@example.com"
+            class="field__control"
+            aria-describedby="email-error"
+          >
+
+          <span
+            id="email-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Телефон -->
+        <div>
+          <label for="booking-phone" class="field__label">
+            Номер телефону
+          </label>
+
+          <input
+            id="booking-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+            maxlength="13"
+            pattern="^\+380\d{9}$"
+            placeholder="+380XXXXXXXXX"
+            class="field__control"
+            title="Введіть номер у форматі +380XXXXXXXXX"
+            aria-describedby="phone-error"
+          >
+
+          <span
+            id="phone-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- Повідомлення -->
+        <div class="form__full">
+          <label for="booking-message" class="field__label">
+            Який маршрут тебе цікавить?
+          </label>
+
+          <textarea
+            id="booking-message"
+            name="message"
+            rows="3"
+            placeholder="Наприклад, хочу піднятися на Говерлу..."
+            class="field__control"
+            aria-describedby="message-error"
+          ></textarea>
+
+          <span
+            id="message-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- ЗГОДА НА ОБРОБКУ ДАНИХ -->
+        <div class="form__full form__consent">
+          <input
+            id="booking-consent"
+            name="consent"
+            type="checkbox"
+            required
+            class="form__checkbox"
+            aria-describedby="consent-error"
+          >
+
+          <label
+            for="booking-consent"
+            class="form__consent-label"
+          >
+            Я погоджуюся на обробку персональних даних
+            та приймаю умови бронювання.
+          </label>
+
+          <span
+            id="consent-error"
+            class="field__error"
+            aria-live="polite"
+          ></span>
+        </div>
+
+        <!-- КНОПКА НАДСИЛАННЯ -->
+        <div class="form__full">
+          <button
+            type="submit"
+            class="btn btn--lg btn--block"
+          >
+            Надіслати заявку
+          </button>
+
+          <p class="form__note">
+            Надсилання форми через поштовий клієнт.
+            Для повноцінного онлайн-бронювання потрібне
+            підключення серверної обробки.
+          </p>
+        </div>
+
+      </form>
+
+      <!-- МОДАЛЬНЕ ВІКНО УСПІШНОГО НАДСИЛАННЯ -->
+      <div
+        id="form-success"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-description"
+        hidden
+      >
+
+        <div class="modal__overlay"></div>
+
+        <div class="modal__content">
+          <h2 id="modal-title" class="modal__title">
+            Дякуємо!
+          </h2>
+
+          <p id="modal-description" class="modal__description">
+            Форма успішно пройшла клієнтську валідацію.
+            Це демонстрація успішного надсилання.
+          </p>
+
+          <button
+            type="button"
+            class="modal__close"
+          >
+            Закрити
+          </button>
+        </div>
+
       </div>
-    </section>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
 
   </main>
 

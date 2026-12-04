@@ -2108,3 +2108,189 @@ textarea.field__control::-webkit-scrollbar-thumb {
     flex-basis: 190px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   BOOKING CALCULATOR
+======================================== */
+
+/* Підзаголовки форми */
+.form__subtitle {
+  margin: 0 0 8px;
+  font-family: var(--font-heading, 'Raleway', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #15803D;
+}
+
+/* Опис підзаголовків */
+.form__description {
+  margin: 0;
+  color: #64748B;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Блок додаткових послуг */
+.calculator__options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+}
+
+/* Підпис групи Checkbox */
+.calculator__options legend {
+  padding: 0 8px;
+}
+
+/* Окремий пункт послуги */
+.calculator__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Пояснення ціни послуги */
+.calculator__option label {
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.calculator__option label span {
+  color: #64748B;
+  font-size: 0.875rem;
+}
+
+/* Checkbox */
+.calculator__option input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #15803D;
+  cursor: pointer;
+}
+
+/* Блок результатів */
+.calculator__result {
+  padding: 22px;
+  background-color: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 14px;
+}
+
+/* Рядки результатів */
+.calculator__result > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* Значення результатів */
+.calculator__result > p strong {
+  color: #1E293B;
+  text-align: right;
+}
+
+/* Загальна вартість */
+.calculator__total {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #CBD5E1;
+}
+
+.calculator__total p,
+.calculator__per-person p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.calculator__total strong {
+  color: #15803D;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Вартість на одного учасника */
+.calculator__per-person {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.calculator__per-person strong {
+  color: #15803D;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Повідомлення про помилки калькулятора */
+#calculator-error:not(:empty) {
+  padding: 10px 12px;
+  color: #B91C1C;
+  background-color: #FEF2F2;
+  border-radius: 8px;
+}
+
+/* Адаптивність */
+@media (max-width: 480px) {
+  .calculator__result {
+    padding: 16px;
+  }
+
+  .calculator__result > p {
+    font-size: 0.875rem;
+  }
+
+  .calculator__total strong {
+    font-size: 1.65rem;
+  }
+
+  .calculator__per-person {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+
+
+
+/* Приховуємо стрілки в числових полях */
+#booking-participants::-webkit-inner-spin-button,
+#booking-participants::-webkit-outer-spin-button,
+#booking-days::-webkit-inner-spin-button,
+#booking-days::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#booking-participants,
+#booking-days {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

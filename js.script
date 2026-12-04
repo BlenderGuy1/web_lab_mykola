@@ -3,6 +3,9 @@
    1) Бургер-меню
    2) Валідація форми бронювання
    3) Модальне вікно успішної відправки
+   4)
+   5)
+   6) Обрахунок туру
    ========================================= */
 
 /* ---------- 1. Бургер-меню ---------- */
@@ -393,3 +396,250 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+
+/* =====================================================
+   6 - ОБРАХУНОК ВАРТОСТІ ТУРУ
+   ===================================================== */
+
+(() => {
+  'use strict';
+
+  // Поля введення
+  const participantsInput = document.getElementById('booking-participants');
+  const daysInput = document.getElementById('booking-days');
+  const equipmentInput = document.getElementById('booking-equipment');
+  const transferInput = document.getElementById('booking-transfer');
+
+  // Поля для повідомлень про помилки
+  const participantsError = document.getElementById('participants-error');
+  const daysError = document.getElementById('days-error');
+  const calculatorError = document.getElementById('calculator-error');
+
+  // Поля для відображення результатів
+  const participantsResult = document.getElementById('participants-result');
+  const daysResult = document.getElementById('days-result');
+  const baseResult = document.getElementById('base-result');
+  const guidesResult = document.getElementById('guides-result');
+  const equipmentResult = document.getElementById('equipment-result');
+  const transferResult = document.getElementById('transfer-result');
+  const discountResult = document.getElementById('discount-result');
+  const totalResult = document.getElementById('total-result');
+
+  // Перевіряємо наявність усіх необхідних елементів
+  const requiredElements = [
+    participantsInput,
+    daysInput,
+    equipmentInput,
+    transferInput,
+    participantsError,
+    daysError,
+    participantsResult,
+    daysResult,
+    baseResult,
+    guidesResult,
+    equipmentResult,
+    transferResult,
+    discountResult,
+    totalResult
+  ];
+
+  if (requiredElements.some(element => !element)) {
+    console.warn('Калькулятор: не знайдено необхідні HTML-елементи.');
+    return;
+  }
+
+  // Ціни
+  const PRICE_PER_PERSON_PER_DAY = 800;
+  const GUIDE_PRICE_PER_DAY = 1500;
+  const EQUIPMENT_PRICE_PER_PERSON = 250;
+  const TRANSFER_PRICE = 2000;
+
+  // Форматування вартості
+  const formatPrice = (value) =>
+    `${new Intl.NumberFormat('uk-UA').format(value)} грн`;
+
+  // Очищення результатів
+  function clearResults() {
+    const outputs = [
+      participantsResult,
+      daysResult,
+      baseResult,
+      guidesResult,
+      equipmentResult,
+      transferResult,
+      discountResult,
+      totalResult
+    ];
+
+    outputs.forEach(element => {
+      element.textContent = '—';
+    });
+  }
+
+  // Перевірка та розрахунок
+  function calculateTour() {
+    const participantsValue = participantsInput.value.trim();
+    const daysValue = daysInput.value.trim();
+
+    const participants = Number(participantsValue);
+    const days = Number(daysValue);
+
+    let isValid = true;
+
+    // Перевірка учасників
+    if (
+      participantsValue === '' ||
+      !Number.isInteger(participants) ||
+      participants < 1 ||
+      participants > 10
+    ) {
+      participantsError.textContent = participantsValue === ''
+        ? 'Введіть кількість учасників від 1 до 10.'
+        : 'Введіть від 1 до 10.';
+
+      participantsInput.setAttribute('aria-invalid', 'true');
+      isValid = false;
+    } else {
+      participantsError.textContent = '';
+      participantsInput.setAttribute('aria-invalid', 'false');
+    }
+
+    // Перевірка кількості днів
+    if (
+      daysValue === '' ||
+      !Number.isInteger(days) ||
+      days < 1 ||
+      days > 5
+    ) {
+      daysError.textContent = daysValue === ''
+        ? 'Введіть кількість днів від 1 до 5.'
+        : 'Введіть кількість днів від 1 до 5.';
+
+      daysInput.setAttribute('aria-invalid', 'true');
+      isValid = false;
+    } else {
+      daysError.textContent = '';
+      daysInput.setAttribute('aria-invalid', 'false');
+    }
+
+    // Якщо хоча б одне поле некоректне — не рахуємо
+    if (!isValid) {
+      if (calculatorError) {
+        calculatorError.textContent = '';
+      }
+
+      clearResults();
+      return;
+    }
+
+    if (calculatorError) {
+      calculatorError.textContent = '';
+    }
+
+    // 1. Кількість гідів
+    const guides = participants <= 5 ? 1 : 2;
+
+    // 2. Групова знижка
+    let discountRate = 0;
+
+    if (participants >= 4 && participants <= 5) {
+      discountRate = 0.10;
+    } else if (participants >= 6) {
+      discountRate = 0.15;
+    }
+
+    // 3. Базова вартість
+    const baseCost =
+      PRICE_PER_PERSON_PER_DAY * participants * days;
+
+    // 4. Сума знижки
+    const discountAmount = baseCost * discountRate;
+
+    // 5. Вартість гідів
+    const guidesCost = guides * days * GUIDE_PRICE_PER_DAY;
+
+    // 6. Прокат спорядження
+    const equipmentCost = equipmentInput.checked
+      ? participants * EQUIPMENT_PRICE_PER_PERSON
+      : 0;
+
+    // 7. Трансфер
+    const transferCost = transferInput.checked
+      ? TRANSFER_PRICE
+      : 0;
+
+    // 8. Загальна вартість
+    const totalCost =
+      baseCost -
+      discountAmount +
+      guidesCost +
+      equipmentCost +
+      transferCost;
+
+    // Захист від некоректних числових результатів
+    if (!Number.isFinite(totalCost) || totalCost < 0) {
+      if (calculatorError) {
+        calculatorError.textContent =
+          'Не вдалося виконати розрахунок. Перевірте введені дані.';
+      }
+
+      clearResults();
+      return;
+    }
+
+    // 9. Виведення результатів
+    participantsResult.textContent = participants;
+    daysResult.textContent = days;
+
+    baseResult.textContent =
+      `800 × ${participants} × ${days} = ${formatPrice(baseCost)}`;
+
+    guidesResult.textContent = guides;
+
+    equipmentResult.textContent = equipmentInput.checked ? '✓' : '—';
+    transferResult.textContent = transferInput.checked ? '✓' : '—';
+
+    discountResult.textContent = `${discountRate * 100}%`;
+
+    totalResult.textContent = formatPrice(totalCost);
+  }
+
+ 
+
+  // Перерахунок при виборі додаткових послуг
+  equipmentInput.addEventListener('change', calculateTour);
+  transferInput.addEventListener('change', calculateTour);
+
+  // Перерахунок після скидання форми
+  const bookingForm = participantsInput.closest('form');
+
+  if (bookingForm) {
+    bookingForm.addEventListener('reset', () => {
+      setTimeout(calculateTour, 0);
+    });
+  }
+
+// Обмеження введення та перерахунок
+participantsInput.addEventListener('input', () => {
+  if (participantsInput.value.length > 2) {
+    participantsInput.value = participantsInput.value.slice(0, 2);
+  }
+
+  calculateTour();
+});
+
+daysInput.addEventListener('input', () => {
+  if (daysInput.value.length > 1) {
+    daysInput.value = daysInput.value.slice(0, 1);
+  }
+
+  calculateTour();
+});
+
+
+
+  // Початковий стан
+  clearResults();
+})();
