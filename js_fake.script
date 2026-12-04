@@ -1,0 +1,263 @@
+(() => {
+  const header = document.querySelector('.header');
+  const panel = header && header.querySelector('.nav-mobile');
+  if (!header || !panel) return;
+
+  let burger = header.querySelector('.burger');
+  panel.id = panel.id || 'mobile-menu';
+
+  if (!burger) {
+    const inner = header.querySelector('.header__inner');
+    if (!inner) return;
+    burger = document.createElement('button');
+    burger.type = 'button';
+    burger.className = 'burger';
+    burger.innerHTML = '<span class="burger__icon" aria-hidden="true"></span>';
+    inner.append(burger);
+  }
+
+  burger.setAttribute('aria-label', 'Відкрити меню');
+  burger.setAttribute('aria-expanded', 'false');
+  burger.setAttribute('aria-controls', panel.id);
+  header.classList.add('header--js');
+
+  const setOpen = (open) => {
+    panel.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+  };
+
+  burger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!panel.classList.contains('is-open'));
+  });
+
+  panel.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+      setOpen(false);
+      burger.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!header.contains(e.target)) setOpen(false);
+  });
+
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+})();
+
+const bookingForm = document.querySelector('#booking .form');
+
+if (bookingForm) {
+  const fields = [
+
+      {
+    input: document.getElementById('booking-name'),
+    error: document.getElementById('name-error'),
+    validate: (el) => {
+      const val = el.value.trim();
+
+      if (!val) return 'Введіть ваше ім’я';
+
+      return '';
+    }
+  },
+      {
+      input: document.getElementById('booking-email'),
+      error: document.getElementById('email-error'),
+      validate: (el) => {
+        const val = el.value.trim().toLowerCase();
+        if (!val) return 'Введіть електронну пошту';
+
+        // Базова перевірка структури пошти та дозволених доменних зон (TLD)
+        const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|ua|net|org|edu|gov|io|me|info|biz|co|pl|de|uk|eu|us|ca|fr|it|es|cz|sk)$/;
+        if (!emailRegex.test(val)) {
+          return 'Неправильний формат або неіснуючий домен пошти (напр. name@gmail.com)';
+        }
+
+        // Перевірка на часті одруківки в популярних сервісах
+        const domain = val.split('@')[1];
+        const typos = ['gmal.com', 'gmial.com', 'gmaill.com', 'gmail.con', 'ukr.nte', 'i.au'];
+        if (typos.includes(domain)) {
+          return 'Можливо, ви зробили помилку в назві поштового сервісу';
+        }
+
+        return '';
+      }
+    },
+
+
+    {
+      input: document.getElementById('booking-phone'),
+      error: document.getElementById('phone-error'),
+      validate: (el) => {
+        const val = el.value.trim();
+        if (!val) return 'Введіть номер телефону';
+        if (!/^\+380[0-9]{9}$/.test(val)) return 'Неправильний формат. Введіть +380 та 9 цифр';
+        return '';
+      }
+    },
+    {
+      input: document.getElementById('booking-message'),
+      error: document.getElementById('message-error'),
+      validate: (el) => el.value.trim().length > 0 ? '' : 'Напишіть, який маршрут вас цікавить'
+    },
+    {
+      input: document.getElementById('booking-consent'),
+      error: document.getElementById('consent-error'),
+      validate: (el) => el.checked ? '' : 'Необхідно погодитися на обробку персональних даних'
+    }
+  ];
+
+  // Авторозширення поля повідомлення до 180px (далі працює невидима прокрутка)
+  const messageTextarea = document.getElementById('booking-message');
+  if (messageTextarea) {
+    messageTextarea.addEventListener('input', () => {
+      messageTextarea.style.height = 'auto';
+      messageTextarea.style.height = Math.min(messageTextarea.scrollHeight, 180) + 'px';
+    });
+  }
+
+function checkField(field) {
+  const message = field.validate(field.input);
+
+  field.error.textContent = message;
+
+  if (message) {
+    field.input.classList.add('is-invalid');
+    field.input.setAttribute('aria-invalid', 'true');
+
+    return false;
+  } else {
+    field.input.classList.remove('is-invalid');
+    field.input.setAttribute('aria-invalid', 'false');
+
+    return true;
+  }
+}
+
+fields.forEach((field) => {
+  // Зберігаємо стан взаємодії з полем
+  field.touched = false;
+
+  const isCheckbox = field.input.type === 'checkbox';
+
+  // INPUT — перевірка під час введення
+  if (!isCheckbox) {
+    field.input.addEventListener('input', () => {
+      // Не показуємо помилку до першої взаємодії
+      if (field.touched || field.input.classList.contains('is-invalid')) {
+        checkField(field);
+      }
+    });
+  }
+
+  // BLUR — фінальна перевірка після виходу з поля
+  field.input.addEventListener('blur', () => {
+    field.touched = true;
+    checkField(field);
+  });
+
+  // CHANGE — перевірка checkbox після зміни стану
+  if (isCheckbox) {
+    field.input.addEventListener('change', () => {
+      field.touched = true;
+      checkField(field);
+    });
+  }
+});
+
+  const successBanner = document.getElementById('form-success');
+  const submitBtn = bookingForm.querySelector('button[type="submit"]');
+// Modal window
+const modalCloseBtn = successBanner
+  ? successBanner.querySelector('.modal__close')
+  : null;
+
+const modalOverlay = successBanner
+  ? successBanner.querySelector('.modal__overlay')
+  : null;
+
+let previousFocus = null;
+
+function closeSuccessModal() {
+  if (!successBanner || successBanner.hidden) {
+    return;
+  }
+
+  successBanner.hidden = true;
+
+  if (previousFocus) {
+    previousFocus.focus();
+  }
+}
+
+if (successBanner && modalCloseBtn) {
+  // Close button
+  modalCloseBtn.addEventListener('click', closeSuccessModal);
+
+  // Close by clicking the dark overlay
+  if (modalOverlay) {
+    modalOverlay.addEventListener('click', closeSuccessModal);
+  }
+
+  // Close with Escape
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !successBanner.hidden) {
+      closeSuccessModal();
+    }
+  });
+}
+
+
+
+
+
+
+
+
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    for (const field of fields) {
+      if (!checkField(field)) {
+        if (successBanner) successBanner.hidden = true;
+        field.input.focus();
+        return;
+      }
+    }
+
+    const userName = document.getElementById('booking-name').value.trim();
+    const userEmail = document.getElementById('booking-email').value.trim();
+    const userPhone = document.getElementById('booking-phone').value.trim();
+    const userMessage = document.getElementById('booking-message').value.trim();
+
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Надсилання заявки...';
+    if (successBanner) successBanner.hidden = true;
+
+setTimeout(() => {
+      bookingForm.reset();
+      if (messageTextarea) messageTextarea.style.height = '';
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+
+if (successBanner) {
+  previousFocus = document.activeElement;
+
+  successBanner.hidden = false;
+
+  modalCloseBtn.focus();
+}
+
+
+    }, 800);
+  });
+}

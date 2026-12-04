@@ -1,11 +1,17 @@
+/* =========================================
+   script.js
+   1) Бургер-меню
+   2) Валідація форми бронювання
+   3) Модальне вікно успішної відправки
+   ========================================= */
+
+/* ---------- 1. Бургер-меню ---------- */
 (() => {
   const header = document.querySelector('.header');
   const panel = header && header.querySelector('.nav-mobile');
   if (!header || !panel) return;
 
-  // Шукаємо вже існуючу кнопку в HTML або створюємо її, якщо її немає
   let burger = header.querySelector('.burger');
-  
   panel.id = panel.id || 'mobile-menu';
 
   if (!burger) {
@@ -29,18 +35,15 @@
     burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
   };
 
-  // Перемикання при кліку на бургер
   burger.addEventListener('click', (e) => {
     e.stopPropagation();
     setOpen(!panel.classList.contains('is-open'));
   });
 
-  // Закриваємо меню після вибору будь-якого пункту
   panel.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setOpen(false));
   });
 
-  // Натискання Esc закриває меню й повертає фокус на кнопку
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && panel.classList.contains('is-open')) {
       setOpen(false);
@@ -48,13 +51,345 @@
     }
   });
 
-  // Клік поза межами шапки закриває меню
   document.addEventListener('click', (e) => {
     if (!header.contains(e.target)) setOpen(false);
   });
 
-  // При переході на десктопний розмір (>= 1024px) автоматично закриваємо мобільне меню
   window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
   });
 })();
+
+/* ---------- 2–3. Форма бронювання і модальне вікно ---------- */
+(() => {
+  'use strict';
+
+  const bookingForm = document.querySelector('#booking .form');
+  if (!bookingForm) return;
+
+  // Вимикаємо стандартні підказки браузера, щоб працювали наші повідомлення
+  bookingForm.noValidate = true;
+
+  /* ----- Регулярні вирази ----- */
+  // Базова перевірка структури пошти та дозволених доменних зон (TLD)
+  const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.(com|ua|net|org|edu|gov|io|me|info|biz|co|pl|de|uk|eu|us|ca|fr|it|es|cz|sk)$/;
+  // Український номер: +380 і рівно 9 цифр
+  const phoneRegex = /^\+380\d{9}$/;
+  // Часті одруківки в популярних поштових сервісах
+  const emailTypos = ['gmal.com', 'gmial.com', 'gmaill.com', 'gmail.con', 'ukr.nte', 'i.au'];
+
+  /* ----- Опис полів і правил ----- */
+  const fieldConfigs = [
+   {
+  id: 'booking-name',
+  errorId: 'name-error',
+  validate: (el) => {
+    const val = el.value.trim();
+
+    // Дозволені українські та англійські літери,
+    // пробіл, дефіс і апостроф
+    const usernameRegex = /^[A-Za-zА-Яа-яІіЇїЄєҐґ\s'’\-]+$/;
+
+    if (!val) {
+      return 'Введіть ваше ім’я';
+    }
+
+    if (val.length < 2) {
+      return 'Ім’я повинно містити мінімум 2 символи.';
+    }
+
+    if (!usernameRegex.test(val)) {
+      return 'Лише літери, пробіл, дефіс або апостроф.';
+    }
+
+    return '';
+  }
+},
+
+    {
+      id: 'booking-email',
+      errorId: 'email-error',
+      validate: (el) => {
+        const val = el.value.trim().toLowerCase();
+        if (!val) return 'Введіть електронну пошту';
+        if (!emailRegex.test(val)) {
+          return 'Неправильний формат або неіснуючий домен пошти (напр. name@gmail.com)';
+        }
+        if (emailTypos.includes(val.split('@')[1])) {
+          return 'Можливо, ви зробили помилку в назві поштового сервісу';
+        }
+        return '';
+      }
+    },
+    {
+      id: 'booking-phone',
+      errorId: 'phone-error',
+      validate: (el) => {
+        const val = el.value.trim();
+        if (!val) return 'Введіть номер телефону';
+        if (!phoneRegex.test(val)) return 'Неправильний формат. Введіть +380 та 9 цифр';
+        return '';
+      }
+    },
+    {
+      id: 'booking-message',
+      errorId: 'message-error',
+      validate: (el) => {
+        const val = el.value.trim();
+        if (!val) return 'Напишіть, який маршрут вас цікавить';
+        if (val.length < 4) return 'Повідомлення повинно містити мінімум 4 символа.';
+        return '';
+      }
+    },
+    {
+      id: 'booking-consent',
+      errorId: 'consent-error',
+      validate: (el) => (el.checked ? '' : 'Необхідно погодитися на обробку персональних даних')
+    }
+  ];
+
+  /* ----- Збираємо поля; відсутні в HTML пропускаємо, а не ламаємо скрипт ----- */
+  const fields = [];
+  fieldConfigs.forEach((config) => {
+    const input = document.getElementById(config.id);
+    if (!input) {
+      console.warn(`Форма бронювання: не знайдено елемент #${config.id}`);
+      return;
+    }
+    const error =
+      document.getElementById(config.errorId) ||
+      (input.closest('div') && input.closest('div').querySelector('.field__error'));
+
+    if (error && error.id) input.setAttribute('aria-describedby', error.id);
+
+    fields.push({ input, error, validate: config.validate, touched: false });
+  });
+
+  /* ----- Перевірка одного поля ----- */
+  function checkField(field) {
+    const message = field.validate(field.input);
+
+    if (field.error) field.error.textContent = message;
+
+    field.input.classList.toggle('is-invalid', Boolean(message));
+    field.input.classList.toggle('is-valid', !message);
+    field.input.setAttribute('aria-invalid', message ? 'true' : 'false');
+
+    return !message;
+  }
+
+  function resetStates() {
+    fields.forEach((field) => {
+      field.touched = false;
+      field.input.classList.remove('is-invalid', 'is-valid');
+      field.input.removeAttribute('aria-invalid');
+      if (field.error) field.error.textContent = '';
+    });
+  }
+
+  /* ----- Перевірка під час введення, після виходу з поля і для чекбокса ----- */
+  fields.forEach((field) => {
+    const isCheckbox = field.input.type === 'checkbox';
+
+    if (!isCheckbox) {
+      field.input.addEventListener('input', () => {
+        // Не показуємо помилку до першої взаємодії
+        if (field.touched || field.input.classList.contains('is-invalid')) {
+          checkField(field);
+        }
+      });
+    }
+
+    field.input.addEventListener('blur', () => {
+      field.touched = true;
+      checkField(field);
+    });
+
+    if (isCheckbox) {
+      field.input.addEventListener('change', () => {
+        field.touched = true;
+        checkField(field);
+      });
+    }
+  });
+
+  /* ----- Авторозширення поля повідомлення до 180px ----- */
+  const messageTextarea = document.getElementById('booking-message');
+  if (messageTextarea) {
+    messageTextarea.addEventListener('input', () => {
+      messageTextarea.style.height = 'auto';
+      messageTextarea.style.height = Math.min(messageTextarea.scrollHeight, 180) + 'px';
+    });
+  }
+
+  /* ----- Модальне вікно успішної відправки ----- */
+  const successBanner = document.getElementById('form-success');
+  const modalCloseBtn = successBanner ? successBanner.querySelector('.modal__close') : null;
+  const modalOverlay = successBanner ? successBanner.querySelector('.modal__overlay') : null;
+  let previousFocus = null;
+
+  function closeSuccessModal() {
+    if (!successBanner || successBanner.hidden) return;
+    successBanner.hidden = true;
+    if (previousFocus) previousFocus.focus();
+  }
+
+  if (successBanner) {
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeSuccessModal);
+    if (modalOverlay) modalOverlay.addEventListener('click', closeSuccessModal);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !successBanner.hidden) closeSuccessModal();
+    });
+  }
+
+  /* ----- Відправка форми ----- */
+  const submitBtn = bookingForm.querySelector('button[type="submit"]');
+
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Перевіряємо всі поля по черзі й ставимо фокус на першому з помилкою
+    for (const field of fields) {
+      if (!checkField(field)) {
+        if (successBanner) successBanner.hidden = true;
+        field.input.focus();
+        return;
+      }
+    }
+
+    // Дані заявки, готові до відправки на сервер
+    const data = Object.fromEntries(new FormData(bookingForm));
+
+    const originalBtnText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Надсилання заявки...';
+    }
+    if (successBanner) successBanner.hidden = true;
+
+    setTimeout(() => {
+      bookingForm.reset();
+      resetStates();
+      if (messageTextarea) messageTextarea.style.height = '';
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+
+      if (successBanner) {
+        previousFocus = document.activeElement;
+        successBanner.hidden = false;
+        if (modalCloseBtn) modalCloseBtn.focus();
+      }
+    }, 800);
+  });
+})();
+
+
+
+
+
+
+
+
+/* =====================================================
+   SWIPER — СЛАЙДЕР ВІДГУКІВ
+   ===================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const reviewsSlider = document.querySelector('.reviews-slider');
+
+  if (!reviewsSlider || typeof Swiper === 'undefined') {
+    return;
+  }
+
+  new Swiper(reviewsSlider, {
+    loop: true,
+
+    slidesPerView: 1,
+    spaceBetween: 20,
+
+    speed: 800,
+
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+
+    navigation: {
+      nextEl: '.reviews-button--next',
+      prevEl: '.reviews-button--prev',
+    },
+
+    pagination: {
+      el: '.reviews-pagination',
+      clickable: true,
+    },
+
+    breakpoints: {
+      768: {
+        slidesPerView: 2,
+        spaceBetween: 20,
+      },
+
+      1024: {
+        slidesPerView: 3,
+        spaceBetween: 25,
+      },
+    },
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   ГАЛЕРЕЯ ФОТОГРАФІЙ ТУРІВ
+   ========================================= */
+
+
+/* =====================================================
+   FANCYBOX 5 — ГАЛЕРЕЯ ФОТОГРАФІЙ ТУРІВ
+   ===================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof Fancybox === 'undefined') {
+    console.error('Fancybox не завантажився. Перевір підключення бібліотеки.');
+    return;
+  }
+
+  Fancybox.bind('[data-fancybox]', {
+    animated: true,
+    showClass: 'f-fadeIn',
+    hideClass: 'f-fadeOut',
+
+    Images: {
+      zoom: true,
+    },
+
+    Thumbs: {
+      autoStart: true,
+    },
+
+    Toolbar: {
+      display: {
+        left: ['infobar'],
+        middle: [],
+        right: ['iterateZoom', 'slideshow', 'thumbs', 'close'],
+      },
+    },
+  });
+});
+
+
+
+
