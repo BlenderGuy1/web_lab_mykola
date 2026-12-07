@@ -87,9 +87,10 @@ button, input, textarea { font: inherit; color: inherit; }
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--line);
-  background: rgba(15, 23, 42, .85);
-  backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, .96);
 }
+
+
 .header__inner { display: flex; align-items: center; gap: 8px; padding-block: 16px; }
 
 .logo {
@@ -293,12 +294,14 @@ button, input, textarea { font: inherit; color: inherit; }
 .hero__img {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border: 1px solid var(--line);
   border-radius: 24px;
   box-shadow: var(--shadow);
 }
+
+
 .hero__caption {
   position: absolute;
   bottom: 16px;

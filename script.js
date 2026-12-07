@@ -346,24 +346,38 @@
     return loaded[src];
   }
 
-  // Викликає callback один раз, коли будь-який з елементів наближається до екрана
+// Викликає callback лише після першої взаємодії користувача (скрол/клік/дотик),
+  // щоб важкі CDN-бібліотеки не блокували початкове завантаження сторінки
   function whenNear(selector, callback, margin) {
     const targets = document.querySelectorAll(selector);
     if (!targets.length) return;
 
-    if (!('IntersectionObserver' in window)) {
-      callback();
-      return;
-    }
+    let triggered = false;
+    const run = () => {
+      if (triggered) return;
+      triggered = true;
+      ['scroll', 'touchstart', 'mousemove', 'keydown'].forEach((evt) =>
+        window.removeEventListener(evt, run)
+      );
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        observer.disconnect();
+      if (!('IntersectionObserver' in window)) {
         callback();
+        return;
       }
-    }, { rootMargin: margin || '500px 0px' });
 
-    targets.forEach((target) => observer.observe(target));
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          callback();
+        }
+      }, { rootMargin: margin || '200px 0px' });
+
+      targets.forEach((target) => observer.observe(target));
+    };
+
+    ['scroll', 'touchstart', 'mousemove', 'keydown'].forEach((evt) =>
+      window.addEventListener(evt, run, { once: true, passive: true })
+    );
   }
 
   /* ---------- Font Awesome ---------- */
