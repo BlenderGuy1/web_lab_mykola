@@ -9,25 +9,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@700..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@700..800&display=swap"></noscript>
 
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
 
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    media="print"
-    onload="this.media='all'">
+  <!-- Font Awesome підвантажується з js/script.js при прокрутці до «Про нас» / футера -->
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
   <!--
   <script src="validation.js" defer></script>
   -->
 
-  <script src="js.script" defer></script>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -37,7 +31,7 @@
     <div class="container header__inner">
 
       <a href="#top" class="logo">
-        <img class="logo__mark" src="assets/logo_1.webp" alt="Логотип Зелені стежки Карпат">
+        <img class="logo__mark" width="36" height="36" src="assets/logo_1.webp" alt="Логотип Зелені стежки Карпат">
         CarpatiansTour
       </a>
 
@@ -102,7 +96,7 @@
         </div>
 
         <div class="hero__media">
-          <img src="assets/hero_bg.webp" alt="Гірський краєвид Карпат із туристкою, яка планує маршрут на телефоні" class="hero__img">
+          <img src="assets/hero_bg.webp" alt="Гірський краєвид Карпат із туристкою, яка планує маршрут на телефоні" class="hero__img" fetchpriority="high" decoding="async">
 
           <div class="hero__caption">
             <p class="hero__caption-title">Карпати чекають</p>
@@ -137,16 +131,16 @@
              data-caption="Сходження на Говерлу">
             <img src="assets/carpatians_haliavuna.webp"
                  alt="Гірський пейзаж на маршруті сходження на Говерлу"
-                 loading="lazy" class="card__img">
+                 loading="lazy" decoding="async" class="card__img">
           </a>
 
           <a href="assets/foto_0.webp"
              data-fancybox="hoverla"
-             data-caption="Сходження на Говерлу"></a>
+             data-caption="Сходження на Говерлу" hidden></a>
 
           <a href="assets/foto_1.webp"
              data-fancybox="hoverla"
-             data-caption="Сходження на Говерлу"></a>
+             data-caption="Сходження на Говерлу" hidden></a>
 
           <span class="tag">Популярний маршрут</span>
           <span class="gallery-hint">Переглянути фото</span>
@@ -174,16 +168,16 @@
              data-caption="Підйом на Петрос">
             <img src="assets/carpatu_path.webp"
                  alt="Гірська стежка на маршруті до вершини Петрос"
-                 loading="lazy" class="card__img">
+                 loading="lazy" decoding="async" class="card__img">
           </a>
 
           <a href="assets/foto_2.webp"
              data-fancybox="petros"
-             data-caption="Підйом на Петрос"></a>
+             data-caption="Підйом на Петрос" hidden></a>
 
           <a href="assets/foto_3.webp"
              data-fancybox="petros"
-             data-caption="Підйом на Петрос"></a>
+             data-caption="Підйом на Петрос" hidden></a>
 
           <span class="tag tag--amber">Для досвідчених</span>
           <span class="gallery-hint">Переглянути фото</span>
@@ -211,16 +205,16 @@
              data-caption="Мандрівка до Синевиру">
             <img src="assets/synevur.webp"
                  alt="Озеро Синевир серед карпатських лісів"
-                 loading="lazy" class="card__img">
+                 loading="lazy" decoding="async" class="card__img">
           </a>
 
           <a href="assets/foto_4.webp"
              data-fancybox="synevyr"
-             data-caption="Мандрівка до Синевиру"></a>
+             data-caption="Мандрівка до Синевиру" hidden></a>
 
           <a href="assets/foto_5.webp"
              data-fancybox="synevyr"
-             data-caption="Мандрівка до Синевиру"></a>
+             data-caption="Мандрівка до Синевиру" hidden></a>
 
           <span class="tag">Для відпочинку</span>
           <span class="gallery-hint">Переглянути фото</span>
@@ -248,16 +242,16 @@
              data-caption="Карпатські панорами">
             <img src="assets/doluna.webp"
                  alt="Панорамний краєвид на карпатські гірські хребти"
-                 loading="lazy" class="card__img">
+                 loading="lazy" decoding="async" class="card__img">
           </a>
 
           <a href="assets/foto_6.webp"
              data-fancybox="panoramas"
-             data-caption="Карпатські панорами"></a>
+             data-caption="Карпатські панорами" hidden></a>
 
           <a href="assets/foto_7.webp"
              data-fancybox="panoramas"
-             data-caption="Карпатські панорами"></a>
+             data-caption="Карпатські панорами" hidden></a>
 
           <span class="gallery-hint">Переглянути фото</span>
 
@@ -284,16 +278,16 @@
              data-caption="Стежками Ґорґан">
             <img src="assets/path_carpatians.webp"
                  alt="Кам'яниста стежка серед гірського лісу в Ґорґанах"
-                 loading="lazy" class="card__img">
+                 loading="lazy" decoding="async" class="card__img">
           </a>
 
           <a href="assets/foto_8.webp"
              data-fancybox="gorgany"
-             data-caption="Стежками Ґорґан"></a>
+             data-caption="Стежками Ґорґан" hidden></a>
 
           <a href="assets/foto_9.webp"
              data-fancybox="gorgany"
-             data-caption="Стежками Ґорґан"></a>
+             data-caption="Стежками Ґорґан" hidden></a>
 
           <span class="gallery-hint">Переглянути фото</span>
 
@@ -320,16 +314,16 @@
              data-caption="Відпочинок у горах">
             <img src="assets/house_carpatians.webp"
                  alt="Затишний будинок серед карпатських гір"
-                 loading="lazy" class="card__img">
+                 loading="lazy" decoding="async" class="card__img">
           </a>
 
           <a href="assets/foto_10.webp"
              data-fancybox="mountains"
-             data-caption="Відпочинок у горах"></a>
+             data-caption="Відпочинок у горах" hidden></a>
 
           <a href="assets/foto_11.webp"
              data-fancybox="mountains"
-             data-caption="Відпочинок у горах"></a>
+             data-caption="Відпочинок у горах" hidden></a>
 
           <span class="gallery-hint">Переглянути фото</span>
 
@@ -356,36 +350,6 @@
 
 
 
-<!-- Модальне вікно галереї -->
-<div class="tour-gallery" id="tour-gallery" hidden
-  role="dialog" aria-modal="true" aria-label="Фотогалерея туру">
-
-  <div class="tour-gallery__overlay" data-gallery-close></div>
-
-  <div class="tour-gallery__content">
-    <button class="tour-gallery__close" type="button"
-      aria-label="Закрити галерею" data-gallery-close>
-      &times;
-    </button>
-
-    <button class="tour-gallery__arrow tour-gallery__arrow--prev"
-      type="button" aria-label="Попереднє фото">
-      &#10094;
-    </button>
-
-    <div class="tour-gallery__main">
-      <img class="tour-gallery__image" src="" alt="">
-      <p class="tour-gallery__counter" aria-live="polite"></p>
-    </div>
-
-    <button class="tour-gallery__arrow tour-gallery__arrow--next"
-      type="button" aria-label="Наступне фото">
-      &#10095;
-    </button>
-
-    <div class="tour-gallery__thumbs"></div>
-  </div>
-</div>
 
     <!-- Video -->
     <section id="media" class="section section--alt" aria-labelledby="media-title">
@@ -400,7 +364,7 @@
         <div class="video">
           <iframe
             src="https://www.youtube-nocookie.com/embed/NcV_Dyvbcbg"
-            srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black}</style><a href=https://www.youtube-nocookie.com/embed/NcV_Dyvbcbg?autoplay=1><img src=https://img.youtube.com/vi/NcV_Dyvbcbg/hqdefault.jpg alt='Відеотур Карпатами'><span>▶</span></a>"
+            srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black}</style><a href=https://www.youtube-nocookie.com/embed/NcV_Dyvbcbg?autoplay=1><img src=https://i.ytimg.com/vi_webp/NcV_Dyvbcbg/hqdefault.webp alt='Відеотур Карпатами'><span>▶</span></a>"
             title="Відеотур Карпатами - Carpatianstour"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -714,14 +678,19 @@
 
           </div>
 
-          <div class="map">
+          <div class="map" data-map>
+            <a class="map__facade" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D1%96+%D0%9A%D0%B0%D1%80%D0%BF%D0%B0%D1%82%D0%B8" target="_blank" rel="noopener">
+              <i class="map__pin" aria-hidden="true">⌖</i>
+              <span class="map__title">Українські Карпати</span>
+              <span class="map__btn">Показати карту</span>
+            </a>
             <iframe
-  src="https://maps.google.com/maps?q=%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D1%96%20%D0%9A%D0%B0%D1%80%D0%BF%D0%B0%D1%82%D0%B8&output=embed"
-  title="Карта Українських Карпат"
-  loading="lazy"
-  referrerpolicy="no-referrer-when-downgrade"
-  allowfullscreen>
-</iframe>
+              hidden
+              data-src="https://maps.google.com/maps?q=%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D1%96%20%D0%9A%D0%B0%D1%80%D0%BF%D0%B0%D1%82%D0%B8&output=embed"
+              title="Карта Українських Карпат"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
           </div>
 
         </div>
@@ -1114,7 +1083,7 @@
 
       <div class="footer__brand">
         <a href="#top" class="logo">
-          <img class="logo__mark" src="assets/logo_1.webp" alt="Логотип Зелені стежки Карпат">
+          <img class="logo__mark" width="36" height="36" src="assets/logo_1.webp" alt="Логотип Зелені стежки Карпат">
           CarpatiansTour
         </a>
 
@@ -1163,7 +1132,5 @@
     <div class="footer__bottom">© 2026 Carpatianstour. Усі права захищені.</div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
    1) Бургер-меню
    2) Валідація форми бронювання
    3) Модальне вікно успішної відправки
-   4)
+   4) Ліниве завантаження: Swiper, Fancybox, Font Awesome, карта
    5)
    6) Обрахунок туру
    ========================================= */
@@ -297,105 +297,218 @@
 
 
 /* =====================================================
-   SWIPER — СЛАЙДЕР ВІДГУКІВ
+   ЛІНИВЕ ЗАВАНТАЖЕННЯ БІБЛІОТЕК
+   - Swiper: коли слайдер відгуків наближається до екрана
+   - Fancybox: при першому наведенні / дотику / кліку на фото туру
+   - Font Awesome: коли наближається «Про нас» або футер
+   - Карта Google: після кліку на «Показати карту»
+   Завдяки цьому при відкритті сторінки не вантажаться
+   ~300 KB зайвого JS і CSS.
    ===================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const reviewsSlider = document.querySelector('.reviews-slider');
+(() => {
+  'use strict';
 
-  if (!reviewsSlider || typeof Swiper === 'undefined') {
-    return;
+  const CDN = {
+    swiperCss: 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+    swiperJs: 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
+    fancyCss: 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css',
+    fancyJs: 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js',
+    faCss: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'
+  };
+
+  const loaded = {};
+
+  function loadStyle(href) {
+    if (!loaded[href]) {
+      loaded[href] = new Promise((resolve) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.onload = resolve;
+        link.onerror = resolve; // сторінка має працювати, навіть якщо стилі не завантажились
+        document.head.append(link);
+      });
+    }
+    return loaded[href];
   }
 
-  new Swiper(reviewsSlider, {
-    loop: true,
-
-    slidesPerView: 1,
-    spaceBetween: 20,
-
-    speed: 800,
-
-    autoplay: {
-      delay: 3000,
-      disableOnInteraction: false,
-      pauseOnMouseEnter: true,
-    },
-
-    navigation: {
-      nextEl: '.reviews-button--next',
-      prevEl: '.reviews-button--prev',
-    },
-
-    pagination: {
-      el: '.reviews-pagination',
-      clickable: true,
-    },
-
-    breakpoints: {
-      768: {
-        slidesPerView: 2,
-        spaceBetween: 20,
-      },
-
-      1024: {
-        slidesPerView: 3,
-        spaceBetween: 25,
-      },
-    },
-  });
-});
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================
-   ГАЛЕРЕЯ ФОТОГРАФІЙ ТУРІВ
-   ========================================= */
-
-
-/* =====================================================
-   FANCYBOX 5 — ГАЛЕРЕЯ ФОТОГРАФІЙ ТУРІВ
-   ===================================================== */
-
-document.addEventListener('DOMContentLoaded', () => {
-  if (typeof Fancybox === 'undefined') {
-    console.error('Fancybox не завантажився. Перевір підключення бібліотеки.');
-    return;
+  function loadScript(src) {
+    if (!loaded[src]) {
+      loaded[src] = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Не вдалося завантажити ' + src));
+        document.head.append(script);
+      });
+    }
+    return loaded[src];
   }
 
-  Fancybox.bind('[data-fancybox]', {
-    animated: true,
-    showClass: 'f-fadeIn',
-    hideClass: 'f-fadeOut',
+  // Викликає callback один раз, коли будь-який з елементів наближається до екрана
+  function whenNear(selector, callback, margin) {
+    const targets = document.querySelectorAll(selector);
+    if (!targets.length) return;
 
-    Images: {
-      zoom: true,
-    },
+    if (!('IntersectionObserver' in window)) {
+      callback();
+      return;
+    }
 
-    Thumbs: {
-      autoStart: true,
-    },
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        callback();
+      }
+    }, { rootMargin: margin || '500px 0px' });
 
-    Toolbar: {
-      display: {
-        left: ['infobar'],
-        middle: [],
-        right: ['iterateZoom', 'slideshow', 'thumbs', 'close'],
-      },
-    },
+    targets.forEach((target) => observer.observe(target));
+  }
+
+  /* ---------- Font Awesome ---------- */
+  whenNear('#about, .footer', () => loadStyle(CDN.faCss), '600px 0px');
+
+  /* ---------- Swiper — слайдер відгуків ---------- */
+  whenNear('.reviews-slider', () => {
+    const reviewsSlider = document.querySelector('.reviews-slider');
+    if (!reviewsSlider) return;
+
+    Promise.all([loadStyle(CDN.swiperCss), loadScript(CDN.swiperJs)])
+      .then(() => {
+        if (typeof Swiper === 'undefined') return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const swiper = new Swiper(reviewsSlider, {
+          loop: true,
+
+          slidesPerView: 1,
+          spaceBetween: 20,
+
+          speed: 800,
+
+          autoplay: reduceMotion ? false : {
+            delay: 3000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          },
+
+          navigation: {
+            nextEl: '.reviews-button--next',
+            prevEl: '.reviews-button--prev',
+          },
+
+          pagination: {
+            el: '.reviews-pagination',
+            clickable: true,
+          },
+
+          breakpoints: {
+            768: {
+              slidesPerView: 2,
+              spaceBetween: 20,
+            },
+
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 25,
+            },
+          },
+        });
+
+        // Автопрокрутка працює лише поки слайдер видно на екрані
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+          new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+              swiper.autoplay.start();
+            } else {
+              swiper.autoplay.stop();
+            }
+          }).observe(reviewsSlider);
+        }
+      })
+      .catch((error) => console.warn(error.message));
+  }, '400px 0px');
+
+  /* ---------- Fancybox 5 — галереї фотографій турів ---------- */
+  let fancyboxReady = false;
+  let fancyboxPromise = null;
+
+  function loadFancybox() {
+    if (!fancyboxPromise) {
+      fancyboxPromise = Promise.all([loadStyle(CDN.fancyCss), loadScript(CDN.fancyJs)])
+        .then(() => {
+          if (typeof Fancybox === 'undefined') {
+            throw new Error('Fancybox не завантажився. Перевір підключення бібліотеки.');
+          }
+
+          Fancybox.bind('[data-fancybox]', {
+            animated: true,
+            showClass: 'f-fadeIn',
+            hideClass: 'f-fadeOut',
+
+            Images: {
+              zoom: true,
+            },
+
+            Thumbs: {
+              autoStart: true,
+            },
+
+            Toolbar: {
+              display: {
+                left: ['infobar'],
+                middle: [],
+                right: ['iterateZoom', 'slideshow', 'thumbs', 'close'],
+              },
+            },
+          });
+
+          fancyboxReady = true;
+        });
+    }
+    return fancyboxPromise;
+  }
+
+  // Починаємо вантажити, щойно користувач наводить або торкається фото
+  const preloadFancybox = (event) => {
+    if (event.target.closest && event.target.closest('[data-fancybox]')) {
+      loadFancybox().catch((error) => console.warn(error.message));
+    }
+  };
+  document.addEventListener('pointerover', preloadFancybox, { passive: true });
+  document.addEventListener('touchstart', preloadFancybox, { passive: true });
+
+  // Якщо клікнули раніше, ніж бібліотека завантажилась — чекаємо й відкриваємо галерею
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest && event.target.closest('[data-fancybox]');
+    if (!link || fancyboxReady) return;
+
+    event.preventDefault();
+    loadFancybox()
+      .then(() => link.click())
+      .catch(() => { window.location.href = link.href; });
   });
-});
 
+  /* ---------- Карта: завантажується після кліку ---------- */
+  const mapBox = document.querySelector('[data-map]');
 
+  if (mapBox) {
+    const facade = mapBox.querySelector('.map__facade');
+    const frame = mapBox.querySelector('iframe[data-src]');
 
-
+    if (facade && frame) {
+      facade.addEventListener('click', (event) => {
+        event.preventDefault();
+        frame.src = frame.dataset.src;
+        frame.hidden = false;
+        facade.remove();
+        frame.focus();
+      });
+    }
+  }
+})();
 
 
 
