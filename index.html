@@ -12,14 +12,13 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@700..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@700..800&display=swap"></noscript>
 
+  <!-- Попереднє завантаження головного зображення першого екрана (LCP) -->
+  <link rel="preload" as="image" href="assets/hero_bg.webp" fetchpriority="high">
+
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Font Awesome підвантажується з js/script.js при прокрутці до «Про нас» / футера -->
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-
-  <!--
-  <script src="validation.js" defer></script>
-  -->
 
   <script src="script.js" defer></script>
 </head>
@@ -96,7 +95,7 @@
         </div>
 
         <div class="hero__media">
-          <img src="assets/hero_bg.webp" alt="Гірський краєвид Карпат із туристкою, яка планує маршрут на телефоні" class="hero__img" fetchpriority="high" decoding="async">
+          <img src="assets/hero_bg.webp" width="800" height="600" alt="Гірський краєвид Карпат із туристкою, яка планує маршрут на телефоні" class="hero__img" fetchpriority="high" decoding="async">
 
           <div class="hero__caption">
             <p class="hero__caption-title">Карпати чекають</p>
@@ -105,251 +104,192 @@
       </div>
     </section>
 
- 
+    <!-- Tours -->
+    <section id="tours" class="section" aria-labelledby="tours-title">
+      <div class="container">
 
-
-<!-- Tours -->
-
-<section id="tours" class="section" aria-labelledby="tours-title">
-  <div class="container">
-
-    <div class="section__head">
-      <p class="eyebrow">Обери напрямок</p>
-      <h2 id="tours-title" class="section__title">Популярні маршрути Карпат</h2>
-      <p class="section__lead">Від першого знайомства з горами до підкорення високих вершин.</p>
-    </div>
-
-    <div class="grid grid--tours">
-
-      <!-- 1. Говерла -->
-      <article class="card">
-
-        <div class="card__media">
-
-          <a href="assets/carpatians_haliavuna.webp"
-             data-fancybox="hoverla"
-             data-caption="Сходження на Говерлу">
-            <img src="assets/carpatians_haliavuna.webp"
-                 alt="Гірський пейзаж на маршруті сходження на Говерлу"
-                 loading="lazy" decoding="async" class="card__img">
-          </a>
-
-          <a href="assets/foto_0.webp"
-             data-fancybox="hoverla"
-             data-caption="Сходження на Говерлу" hidden></a>
-
-          <a href="assets/foto_1.webp"
-             data-fancybox="hoverla"
-             data-caption="Сходження на Говерлу" hidden></a>
-
-          <span class="tag">Популярний маршрут</span>
-          <span class="gallery-hint">Переглянути фото</span>
-
+        <div class="section__head">
+          <p class="eyebrow">Обери напрямок</p>
+          <h2 id="tours-title" class="section__title">Популярні маршрути Карпат</h2>
+          <p class="section__lead">Від першого знайомства з горами до підкорення високих вершин.</p>
         </div>
 
-        <div class="card__body">
-          <h3 class="card__title">Сходження на Говерлу</h3>
-          <p class="card__text">Відкрий найвищу вершину України з досвідченим гідом.</p>
-          <div class="card__footer">
-            <span class="price">3 500 ₴</span>
-            <a href="#booking" class="btn btn--sm">Обрати тур</a>
-          </div>
-        </div>
+        <div class="grid grid--tours">
 
-      </article>
+          <!-- 1. Говерла -->
+          <article class="card">
+            <div class="card__media">
+              <a href="assets/carpatians_haliavuna.webp"
+                 data-fancybox="hoverla"
+                 data-caption="Сходження на Говерлу">
+                <img src="assets/carpatians_haliavuna.webp"
+                     width="600" height="400"
+                     alt="Гірський пейзаж на маршруті сходження на Говерлу"
+                     loading="lazy" decoding="async" class="card__img">
+              </a>
 
-      <!-- 2. Петрос -->
-      <article class="card">
+              <a href="assets/foto_0.webp" data-fancybox="hoverla" data-caption="Сходження на Говерлу" hidden></a>
+              <a href="assets/foto_1.webp" data-fancybox="hoverla" data-caption="Сходження на Говерлу" hidden></a>
 
-        <div class="card__media">
+              <span class="tag">Популярний маршрут</span>
+              <span class="gallery-hint">Переглянути фото</span>
+            </div>
 
-          <a href="assets/carpatu_path.webp"
-             data-fancybox="petros"
-             data-caption="Підйом на Петрос">
-            <img src="assets/carpatu_path.webp"
-                 alt="Гірська стежка на маршруті до вершини Петрос"
-                 loading="lazy" decoding="async" class="card__img">
-          </a>
+            <div class="card__body">
+              <h3 class="card__title">Сходження на Говерлу</h3>
+              <p class="card__text">Відкрий найвищу вершину України з досвідченим гідом.</p>
+              <div class="card__footer">
+                <span class="price">3 500 ₴</span>
+                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+              </div>
+            </div>
+          </article>
 
-          <a href="assets/foto_2.webp"
-             data-fancybox="petros"
-             data-caption="Підйом на Петрос" hidden></a>
+          <!-- 2. Петрос -->
+          <article class="card">
+            <div class="card__media">
+              <a href="assets/carpatu_path.webp"
+                 data-fancybox="petros"
+                 data-caption="Підйом на Петрос">
+                <img src="assets/carpatu_path.webp"
+                     width="600" height="400"
+                     alt="Гірська стежка на маршруті до вершини Петрос"
+                     loading="lazy" decoding="async" class="card__img">
+              </a>
 
-          <a href="assets/foto_3.webp"
-             data-fancybox="petros"
-             data-caption="Підйом на Петрос" hidden></a>
+              <a href="assets/foto_2.webp" data-fancybox="petros" data-caption="Підйом на Петрос" hidden></a>
+              <a href="assets/foto_3.webp" data-fancybox="petros" data-caption="Підйом на Петрос" hidden></a>
 
-          <span class="tag tag--amber">Для досвідчених</span>
-          <span class="gallery-hint">Переглянути фото</span>
+              <span class="tag tag--amber">Для досвідчених</span>
+              <span class="gallery-hint">Переглянути фото</span>
+            </div>
 
-        </div>
+            <div class="card__body">
+              <h3 class="card__title">Підйом на Петрос</h3>
+              <p class="card__text">Випробуй себе на мальовничому гірському маршруті.</p>
+              <div class="card__footer">
+                <span class="price">2 800 ₴</span>
+                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+              </div>
+            </div>
+          </article>
 
-        <div class="card__body">
-          <h3 class="card__title">Підйом на Петрос</h3>
-          <p class="card__text">Випробуй себе на мальовничому гірському маршруті.</p>
-          <div class="card__footer">
-            <span class="price">2 800 ₴</span>
-            <a href="#booking" class="btn btn--sm">Обрати тур</a>
-          </div>
-        </div>
+          <!-- 3. Синевир -->
+          <article class="card">
+            <div class="card__media">
+              <a href="assets/synevur.webp"
+                 data-fancybox="synevyr"
+                 data-caption="Мандрівка до Синевиру">
+                <img src="assets/synevur.webp"
+                     width="600" height="400"
+                     alt="Озеро Синевир серед карпатських лісів"
+                     loading="lazy" decoding="async" class="card__img">
+              </a>
 
-      </article>
+              <a href="assets/foto_4.webp" data-fancybox="synevyr" data-caption="Мандрівка до Синевиру" hidden></a>
+              <a href="assets/foto_5.webp" data-fancybox="synevyr" data-caption="Мандрівка до Синевиру" hidden></a>
 
-      <!-- 3. Синевир -->
-      <article class="card">
+              <span class="tag">Для відпочинку</span>
+              <span class="gallery-hint">Переглянути фото</span>
+            </div>
 
-        <div class="card__media">
+            <div class="card__body">
+              <h3 class="card__title">Мандрівка до Синевиру</h3>
+              <p class="card__text">Насолодись природою одного з найвідоміших озер Карпат.</p>
+              <div class="card__footer">
+                <span class="price">2 200 ₴</span>
+                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+              </div>
+            </div>
+          </article>
 
-          <a href="assets/synevur.webp"
-             data-fancybox="synevyr"
-             data-caption="Мандрівка до Синевиру">
-            <img src="assets/synevur.webp"
-                 alt="Озеро Синевир серед карпатських лісів"
-                 loading="lazy" decoding="async" class="card__img">
-          </a>
+          <!-- 4. Карпатські панорами -->
+          <article class="card">
+            <div class="card__media">
+              <a href="assets/doluna.webp"
+                 data-fancybox="panoramas"
+                 data-caption="Карпатські панорами">
+                <img src="assets/doluna.webp"
+                     width="600" height="400"
+                     alt="Панорамний краєвид на карпатські гірські хребти"
+                     loading="lazy" decoding="async" class="card__img">
+              </a>
 
-          <a href="assets/foto_4.webp"
-             data-fancybox="synevyr"
-             data-caption="Мандрівка до Синевиру" hidden></a>
+              <a href="assets/foto_6.webp" data-fancybox="panoramas" data-caption="Карпатські панорами" hidden></a>
+              <a href="assets/foto_7.webp" data-fancybox="panoramas" data-caption="Карпатські панорами" hidden></a>
 
-          <a href="assets/foto_5.webp"
-             data-fancybox="synevyr"
-             data-caption="Мандрівка до Синевиру" hidden></a>
+              <span class="gallery-hint">Переглянути фото</span>
+            </div>
 
-          <span class="tag">Для відпочинку</span>
-          <span class="gallery-hint">Переглянути фото</span>
+            <div class="card__body">
+              <h3 class="card__title">Карпатські панорами</h3>
+              <p class="card__text">Легкий маршрут із краєвидами на гірські хребти.</p>
+              <div class="card__footer">
+                <span class="price">900 ₴</span>
+                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+              </div>
+            </div>
+          </article>
 
-        </div>
+          <!-- 5. Ґорґани -->
+          <article class="card">
+            <div class="card__media">
+              <a href="assets/path_carpatians.webp"
+                 data-fancybox="gorgany"
+                 data-caption="Стежками Ґорґан">
+                <img src="assets/path_carpatians.webp"
+                     width="600" height="400"
+                     alt="Кам'яниста стежка серед гірського лісу в Ґорґанах"
+                     loading="lazy" decoding="async" class="card__img">
+              </a>
 
-        <div class="card__body">
-          <h3 class="card__title">Мандрівка до Синевиру</h3>
-          <p class="card__text">Насолодись природою одного з найвідоміших озер Карпат.</p>
-          <div class="card__footer">
-            <span class="price">2 200 ₴</span>
-            <a href="#booking" class="btn btn--sm">Обрати тур</a>
-          </div>
-        </div>
+              <a href="assets/foto_8.webp" data-fancybox="gorgany" data-caption="Стежками Ґорґан" hidden></a>
+              <a href="assets/foto_9.webp" data-fancybox="gorgany" data-caption="Стежками Ґорґан" hidden></a>
 
-      </article>
+              <span class="gallery-hint">Переглянути фото</span>
+            </div>
 
-      <!-- 4. Карпатські панорами -->
-      <article class="card">
+            <div class="card__body">
+              <h3 class="card__title">Стежками Ґорґан</h3>
+              <p class="card__text">Досліди дикі стежки, ліси та кам'янисті вершини.</p>
+              <div class="card__footer">
+                <span class="price">1 600 ₴</span>
+                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+              </div>
+            </div>
+          </article>
 
-        <div class="card__media">
+          <!-- 6. Відпочинок у горах -->
+          <article class="card">
+            <div class="card__media">
+              <a href="assets/house_carpatians.webp"
+                 data-fancybox="mountains"
+                 data-caption="Відпочинок у горах">
+                <img src="assets/house_carpatians.webp"
+                     width="600" height="400"
+                     alt="Затишний будинок серед карпатських гір"
+                     loading="lazy" decoding="async" class="card__img">
+              </a>
 
-          <a href="assets/doluna.webp"
-             data-fancybox="panoramas"
-             data-caption="Карпатські панорами">
-            <img src="assets/doluna.webp"
-                 alt="Панорамний краєвид на карпатські гірські хребти"
-                 loading="lazy" decoding="async" class="card__img">
-          </a>
+              <a href="assets/foto_10.webp" data-fancybox="mountains" data-caption="Відпочинок у горах" hidden></a>
+              <a href="assets/foto_11.webp" data-fancybox="mountains" data-caption="Відпочинок у горах" hidden></a>
 
-          <a href="assets/foto_6.webp"
-             data-fancybox="panoramas"
-             data-caption="Карпатські панорами" hidden></a>
+              <span class="gallery-hint">Переглянути фото</span>
+            </div>
 
-          <a href="assets/foto_7.webp"
-             data-fancybox="panoramas"
-             data-caption="Карпатські панорами" hidden></a>
-
-          <span class="gallery-hint">Переглянути фото</span>
-
-        </div>
-
-        <div class="card__body">
-          <h3 class="card__title">Карпатські панорами</h3>
-          <p class="card__text">Легкий маршрут із краєвидами на гірські хребти.</p>
-          <div class="card__footer">
-            <span class="price">900 ₴</span>
-            <a href="#booking" class="btn btn--sm">Обрати тур</a>
-          </div>
-        </div>
-
-      </article>
-
-      <!-- 5. Ґорґани -->
-      <article class="card">
-
-        <div class="card__media">
-
-          <a href="assets/path_carpatians.webp"
-             data-fancybox="gorgany"
-             data-caption="Стежками Ґорґан">
-            <img src="assets/path_carpatians.webp"
-                 alt="Кам'яниста стежка серед гірського лісу в Ґорґанах"
-                 loading="lazy" decoding="async" class="card__img">
-          </a>
-
-          <a href="assets/foto_8.webp"
-             data-fancybox="gorgany"
-             data-caption="Стежками Ґорґан" hidden></a>
-
-          <a href="assets/foto_9.webp"
-             data-fancybox="gorgany"
-             data-caption="Стежками Ґорґан" hidden></a>
-
-          <span class="gallery-hint">Переглянути фото</span>
-
-        </div>
-
-        <div class="card__body">
-          <h3 class="card__title">Стежками Ґорґан</h3>
-          <p class="card__text">Досліди дикі стежки, ліси та кам'янисті вершини.</p>
-          <div class="card__footer">
-            <span class="price">1 600 ₴</span>
-            <a href="#booking" class="btn btn--sm">Обрати тур</a>
-          </div>
-        </div>
-
-      </article>
-
-      <!-- 6. Відпочинок у горах -->
-      <article class="card">
-
-        <div class="card__media">
-
-          <a href="assets/house_carpatians.webp"
-             data-fancybox="mountains"
-             data-caption="Відпочинок у горах">
-            <img src="assets/house_carpatians.webp"
-                 alt="Затишний будинок серед карпатських гір"
-                 loading="lazy" decoding="async" class="card__img">
-          </a>
-
-          <a href="assets/foto_10.webp"
-             data-fancybox="mountains"
-             data-caption="Відпочинок у горах" hidden></a>
-
-          <a href="assets/foto_11.webp"
-             data-fancybox="mountains"
-             data-caption="Відпочинок у горах" hidden></a>
-
-          <span class="gallery-hint">Переглянути фото</span>
+            <div class="card__body">
+              <h3 class="card__title">Відпочинок у горах</h3>
+              <p class="card__text">Спокійна прогулянка, свіже повітря та автентичні краєвиди.</p>
+              <div class="card__footer">
+                <span class="price">1 000 ₴</span>
+                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+              </div>
+            </div>
+          </article>
 
         </div>
-
-        <div class="card__body">
-          <h3 class="card__title">Відпочинок у горах</h3>
-          <p class="card__text">Спокійна прогулянка, свіже повітря та автентичні краєвиди.</p>
-          <div class="card__footer">
-            <span class="price">1 000 ₴</span>
-            <a href="#booking" class="btn btn--sm">Обрати тур</a>
-          </div>
-        </div>
-
-      </article>
-
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
+      </div>
+    </section>
 
     <!-- Video -->
     <section id="media" class="section section--alt" aria-labelledby="media-title">
@@ -388,7 +328,6 @@
           </p>
 
           <ul class="features">
-
             <li class="feature">
               <span class="feature__icon" aria-hidden="true">✓</span>
               <div>
@@ -412,12 +351,10 @@
                 <p class="feature__text">Плануй бюджет з урахуванням додаткових послуг і спорядження.</p>
               </div>
             </li>
-
           </ul>
         </div>
 
         <div class="panel__grid">
-
           <div class="tile">
             <span class="tile__icon" aria-hidden="true">
               <i class="fa-solid fa-route"></i>
@@ -449,7 +386,6 @@
             <h3 class="tile__title">Підготовка</h3>
             <p class="tile__text">Поради щодо спорядження та умов маршруту.</p>
           </div>
-
         </div>
       </div>
     </section>
@@ -480,18 +416,11 @@
 
         <div class="section__head">
           <p class="eyebrow">Враження мандрівників</p>
-
-          <h2 id="reviews-title" class="section__title">
-            Історії з наших стежок
-          </h2>
-
-          <p class="section__lead">
-            Дізнайся, які враження залишають Карпати та спільні подорожі.
-          </p>
+          <h2 id="reviews-title" class="section__title">Історії з наших стежок</h2>
+          <p class="section__lead">Дізнайся, які враження залишають Карпати та спільні подорожі.</p>
         </div>
 
         <div class="reviews-slider swiper">
-
           <div class="swiper-wrapper">
 
             <!-- Відгук 1 -->
@@ -503,14 +432,9 @@
                   <p class="review__meta">Перший похід</p>
                 </div>
               </div>
-
-              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">
-                ★★★★★
-              </div>
-
+              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">★★★★★</div>
               <blockquote class="review__quote">
-                «Чудовий маршрут і дуже уважний гід. Похід був організований
-                зрозуміло й спокійно. Обов'язково повернуся ще!»
+                «Чудовий маршрут і дуже уважний гід. Похід був організований зрозуміло й спокійно. Обов'язково повернуся ще!»
               </blockquote>
             </article>
 
@@ -523,14 +447,9 @@
                   <p class="review__meta">Похід на вихідні</p>
                 </div>
               </div>
-
-              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">
-                ★★★★★
-              </div>
-
+              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">★★★★★</div>
               <blockquote class="review__quote">
-                «Зручно було заздалегідь зрозуміти складність і приблизну
-                вартість подорожі. Організація на високому рівні!»
+                «Зручно було заздалегідь зрозуміти складність і приблизну вартість подорожі. Організація на високому рівні!»
               </blockquote>
             </article>
 
@@ -543,18 +462,13 @@
                   <p class="review__meta">Груповий тур</p>
                 </div>
               </div>
-
-              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">
-                ★★★★★
-              </div>
-
+              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">★★★★★</div>
               <blockquote class="review__quote">
-                «Неймовірні краєвиди та хороша команда. Атмосфера була
-                чудова, а сам маршрут залишив незабутні враження!»
+                «Неймовірні краєвиди та хороша команда. Атмосфера була чудова, а сам маршрут залишив незабутні враження!»
               </blockquote>
             </article>
 
-            <!-- Відгук 4 — демонстраційний -->
+            <!-- Відгук 4 -->
             <article class="review swiper-slide">
               <div class="review__top">
                 <div class="review__avatar">В</div>
@@ -563,18 +477,13 @@
                   <p class="review__meta">Сходження на Говерлу</p>
                 </div>
               </div>
-
-              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">
-                ★★★★★
-              </div>
-
+              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">★★★★★</div>
               <blockquote class="review__quote">
-                «Давно мріяв піднятися на Говерлу. Гід допомагав протягом
-                усього маршруту, а краєвиди просто неймовірні!»
+                «Давно мріяв піднятися на Говерлу. Гід допомагав протягом усього маршруту, а краєвиди просто неймовірні!»
               </blockquote>
             </article>
 
-            <!-- Відгук 5 — демонстраційний -->
+            <!-- Відгук 5 -->
             <article class="review swiper-slide">
               <div class="review__top">
                 <div class="review__avatar">І</div>
@@ -583,18 +492,13 @@
                   <p class="review__meta">Мандрівка до Синевиру</p>
                 </div>
               </div>
-
-              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">
-                ★★★★★
-              </div>
-
+              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">★★★★★</div>
               <blockquote class="review__quote">
-                «Дуже сподобалася поїздка. Природа вражає, маршрут комфортний,
-                а організація дозволила просто насолоджуватися відпочинком».
+                «Дуже сподобалася поїздка. Природа вражає, маршрут комфортний, а організація дозволила просто насолоджуватися відпочинком».
               </blockquote>
             </article>
 
-            <!-- Відгук 6 — демонстраційний -->
+            <!-- Відгук 6 -->
             <article class="review swiper-slide">
               <div class="review__top">
                 <div class="review__avatar">Д</div>
@@ -603,14 +507,9 @@
                   <p class="review__meta">Карпатські панорами</p>
                 </div>
               </div>
-
-              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">
-                ★★★★★
-              </div>
-
+              <div class="review__stars" role="img" aria-label="Оцінка: 5 із 5">★★★★★</div>
               <blockquote class="review__quote">
-                «Чудовий варіант для тих, хто хоче відпочити від міста.
-                Гарний маршрут, свіже повітря та фантастичні панорами».
+                «Чудовий варіант для тих, хто хоче відпочити від міста. Гарний маршрут, свіже повітря та фантастичні панорами».
               </blockquote>
             </article>
 
@@ -618,23 +517,15 @@
 
           <!-- Кнопки перемикання -->
           <div class="reviews-controls">
-
-            <button
-              class="reviews-button reviews-button--prev"
-              type="button"
-              aria-label="Попередні відгуки">
+            <button class="reviews-button reviews-button--prev" type="button" aria-label="Попередні відгуки">
               <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             </button>
 
             <div class="swiper-pagination reviews-pagination"></div>
 
-            <button
-              class="reviews-button reviews-button--next"
-              type="button"
-              aria-label="Наступні відгуки">
+            <button class="reviews-button reviews-button--next" type="button" aria-label="Наступні відгуки">
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
-
           </div>
         </div>
       </div>
@@ -651,31 +542,24 @@
         </div>
 
         <div class="split">
-
           <div class="stack">
-
             <div class="box">
               <h3 class="box__title">Контактна інформація</h3>
-
               <div class="contacts">
                 <div>
                   <p class="contact__label">Електронна пошта</p>
                   <a href="mailto:info@example.com" class="contact__link">info@example.com</a>
                 </div>
-
                 <div>
                   <p class="contact__label">Телефон</p>
                   <a href="tel:+380000000000" class="contact__link">+380 00 000 00 00</a>
                 </div>
-
                 <div>
                   <p class="contact__label">Регіон</p>
                   <p class="contact__value">Українські Карпати</p>
                 </div>
               </div>
             </div>
-
-
           </div>
 
           <div class="map" data-map>
@@ -692,388 +576,224 @@
               allowfullscreen>
             </iframe>
           </div>
-
         </div>
       </div>
     </section>
 
+    <!-- Booking: калькулятор + контактна форма -->
+    <section id="booking" class="section" aria-labelledby="booking-title">
+      <div class="cta">
+        <div class="cta__card">
 
+          <div class="cta__head">
+            <p class="eyebrow">Час вирушати</p>
+            <h2 id="booking-title" class="section__title">
+              Твоя наступна історія починається в Карпатах
+            </h2>
+            <p class="cta__lead">
+              Розрахуй вартість свого походу та залиш заявку, щоб спланувати свою пригоду.
+            </p>
+          </div>
 
+          <form action="#" method="post" class="form" id="booking-form" novalidate>
 
-    <!-- Booking lead capture -->
-<!-- Booking: калькулятор + контактна форма -->
-<section id="booking" class="section" aria-labelledby="booking-title">
-  <div class="cta">
-    <div class="cta__card">
-
-      <div class="cta__head">
-        <p class="eyebrow">Час вирушати</p>
-
-        <h2 id="booking-title" class="section__title">
-          Твоя наступна історія починається в Карпатах
-        </h2>
-
-        <p class="cta__lead">
-          Розрахуй вартість свого походу та залиш заявку,
-          щоб спланувати свою пригоду.
-        </p>
-      </div>
-
-      <!-- Одна форма на все: калькулятор + контакти -->
-      <form action="#" method="post" class="form" id="booking-form" novalidate>
-
-        <!-- ПАРАМЕТРИ ТУРУ -->
-        <div class="form__full">
-          <h3 class="form__subtitle">Параметри подорожі</h3>
-          <p class="form__description">
-            Обери кількість учасників і тривалість походу.
-          </p>
-        </div>
-
-        <!-- Кількість учасників -->
-        <div>
-          <label for="booking-participants" class="field__label">
-            Кількість учасників
-          </label>
-
-          <input
-            id="booking-participants"
-            name="participants"
-            type="number"
-            min="1"
-            max="10"
-            step="1"
-            maxlength="2"
-            required
-            placeholder="Від 1 до 10"
-            class="field__control"
-            aria-describedby="participants-error"
-          >
-
-          <span
-            id="participants-error"
-            class="field__error"
-            aria-live="polite"
-          ></span>
-        </div>
-
-        <!-- Кількість днів -->
-        <div>
-          <label for="booking-days" class="field__label">
-            Кількість днів
-          </label>
-
-          <input
-            id="booking-days"
-            name="days"
-            type="number"
-            min="1"
-            max="5"
-            step="1"
-            maxlength="1"
-            required
-            placeholder="Від 1 до 5"
-            class="field__control"
-            aria-describedby="days-error"
-          >
-
-          <span
-            id="days-error"
-            class="field__error"
-            aria-live="polite"
-          ></span>
-        </div>
-
-        <!-- ДОДАТКОВІ ПОСЛУГИ -->
-        <div class="form__full">
-          <fieldset class="calculator__options">
-            <legend class="field__label">
-              Додаткові послуги
-            </legend>
-
-            <!-- Спорядження -->
-            <div class="calculator__option">
-              <input
-                id="booking-equipment"
-                name="equipment"
-                type="checkbox"
-                value="yes"
-                class="form__checkbox"
-              >
-
-              <label for="booking-equipment">
-                Прокат спорядження
-                <span>(+250 грн / учасник)</span>
-              </label>
+            <!-- ПАРАМЕТРИ ТУРУ -->
+            <div class="form__full">
+              <h3 class="form__subtitle">Параметри подорожі</h3>
+              <p class="form__description">Обери кількість учасників і тривалість походу.</p>
             </div>
 
-            <!-- Трансфер -->
-            <div class="calculator__option">
+            <!-- Кількість учасників -->
+            <div>
+              <label for="booking-participants" class="field__label">Кількість учасників</label>
               <input
-                id="booking-transfer"
-                name="transfer"
-                type="checkbox"
-                value="yes"
-                class="form__checkbox"
+                id="booking-participants"
+                name="participants"
+                type="number"
+                min="1"
+                max="10"
+                step="1"
+                maxlength="2"
+                required
+                placeholder="Від 1 до 10"
+                class="field__control"
+                aria-describedby="participants-error"
               >
-
-              <label for="booking-transfer">
-                Трансфер
-                <span>(+2000 грн / група)</span>
-              </label>
+              <span id="participants-error" class="field__error" aria-live="polite"></span>
             </div>
-          </fieldset>
-        </div>
 
-        <!-- РЕЗУЛЬТАТ КАЛЬКУЛЯТОРА -->
-        <div class="form__full calculator__result" id="calculator-result">
+            <!-- Кількість днів -->
+            <div>
+              <label for="booking-days" class="field__label">Кількість днів</label>
+              <input
+                id="booking-days"
+                name="days"
+                type="number"
+                min="1"
+                max="5"
+                step="1"
+                maxlength="1"
+                required
+                placeholder="Від 1 до 5"
+                class="field__control"
+                aria-describedby="days-error"
+              >
+              <span id="days-error" class="field__error" aria-live="polite"></span>
+            </div>
 
-          <h3 class="form__subtitle">
-            Результат розрахунку
-          </h3>
+            <!-- ДОДАТКОВІ ПОСЛУГИ -->
+            <div class="form__full">
+              <fieldset class="calculator__options">
+                <legend class="field__label">Додаткові послуги</legend>
 
-          <p>
-            <span>Кількість учасників:</span>
-            <strong id="participants-result">—</strong>
-          </p>
+                <div class="calculator__option">
+                  <input id="booking-equipment" name="equipment" type="checkbox" value="yes" class="form__checkbox">
+                  <label for="booking-equipment">
+                    Прокат спорядження <span>(+250 грн / учасник)</span>
+                  </label>
+                </div>
 
-          <p>
-            <span>Кількість днів:</span>
-            <strong id="days-result">—</strong>
-          </p>
+                <div class="calculator__option">
+                  <input id="booking-transfer" name="transfer" type="checkbox" value="yes" class="form__checkbox">
+                  <label for="booking-transfer">
+                    Трансфер <span>(+2000 грн / група)</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
 
-          <p>
-            <span>Базова вартість (800 × N × D):</span>
-            <strong id="base-result">—</strong>
-          </p>
+            <!-- РЕЗУЛЬТАТ КАЛЬКУЛЯТОРА -->
+            <div class="form__full calculator__result" id="calculator-result">
+              <h3 class="form__subtitle">Результат розрахунку</h3>
+              <p><span>Кількість учасників:</span> <strong id="participants-result">—</strong></p>
+              <p><span>Кількість днів:</span> <strong id="days-result">—</strong></p>
+              <p><span>Базова вартість (800 × N × D):</span> <strong id="base-result">—</strong></p>
+              <p><span>Кількість гідів:</span> <strong id="guides-result">—</strong></p>
+              <p><span>Прокат спорядження:</span> <strong id="equipment-result">—</strong></p>
+              <p><span>Трансфер:</span> <strong id="transfer-result">—</strong></p>
+              <p><span>Знижка:</span> <strong id="discount-result">—</strong></p>
 
-          <p>
-            <span>Кількість гідів:</span>
-            <strong id="guides-result">—</strong>
-          </p>
+              <div class="calculator__total">
+                <p>Загальна вартість туру</p>
+                <strong id="total-result">—</strong>
+              </div>
+            </div>
 
-          <p>
-            <span>Прокат спорядження:</span>
-            <strong id="equipment-result">—</strong>
-          </p>
+            <!-- ПОВІДОМЛЕННЯ ПРО ПОМИЛКИ КАЛЬКУЛЯТОРА -->
+            <div class="form__full field__error" id="calculator-error" role="alert" aria-live="polite"></div>
 
-          <p>
-            <span>Трансфер:</span>
-            <strong id="transfer-result">—</strong>
-          </p>
+            <!-- КОНТАКТНІ ДАНІ -->
+            <div class="form__full">
+              <h3 class="form__subtitle">Контактні дані</h3>
+              <p class="form__description">Залиш свої контакти, щоб ми могли обговорити деталі подорожі.</p>
+            </div>
 
-          <p>
-            <span>Знижка:</span>
-            <strong id="discount-result">—</strong>
-          </p>
+            <!-- Ім'я -->
+            <div class="form__full">
+              <label for="booking-name" class="field__label">Твоє ім'я</label>
+              <input
+                id="booking-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder="Як до тебе звертатися?"
+                class="field__control"
+                aria-describedby="name-error"
+              >
+              <span id="name-error" class="field__error" aria-live="polite"></span>
+            </div>
 
-          <div class="calculator__total">
-            <p>Загальна вартість туру</p>
-            <strong id="total-result">—</strong>
+            <!-- Email -->
+            <div>
+              <label for="booking-email" class="field__label">Електронна пошта</label>
+              <input
+                id="booking-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="name@example.com"
+                class="field__control"
+                aria-describedby="email-error"
+              >
+              <span id="email-error" class="field__error" aria-live="polite"></span>
+            </div>
+
+            <!-- Телефон -->
+            <div>
+              <label for="booking-phone" class="field__label">Номер телефону</label>
+              <input
+                id="booking-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                required
+                maxlength="13"
+                pattern="^\+380\d{9}$"
+                placeholder="+380XXXXXXXXX"
+                class="field__control"
+                title="Введіть номер у форматі +380XXXXXXXXX"
+                aria-describedby="phone-error"
+              >
+              <span id="phone-error" class="field__error" aria-live="polite"></span>
+            </div>
+
+            <!-- Повідомлення -->
+            <div class="form__full">
+              <label for="booking-message" class="field__label">Який маршрут тебе цікавить?</label>
+              <textarea
+                id="booking-message"
+                name="message"
+                rows="3"
+                placeholder="Наприклад, хочу піднятися на Говерлу..."
+                class="field__control"
+                aria-describedby="message-error"
+              ></textarea>
+              <span id="message-error" class="field__error" aria-live="polite"></span>
+            </div>
+
+            <!-- ЗГОДА НА ОБРОБКУ ДАНИХ -->
+            <div class="form__full form__consent">
+              <input
+                id="booking-consent"
+                name="consent"
+                type="checkbox"
+                required
+                class="form__checkbox"
+                aria-describedby="consent-error"
+              >
+              <label for="booking-consent" class="form__consent-label">
+                Я погоджуюся на обробку персональних даних та приймаю умови бронювання.
+              </label>
+              <span id="consent-error" class="field__error" aria-live="polite"></span>
+            </div>
+
+            <!-- КНОПКА НАДСИЛАННЯ -->
+            <div class="form__full">
+              <button type="submit" class="btn btn--lg btn--block">Надіслати заявку</button>
+              <p class="form__note">
+                Надсилання форми через поштовий клієнт. Для повноцінного онлайн-бронювання потрібне підключення серверної обробки.
+              </p>
+            </div>
+
+          </form>
+
+          <!-- МОДАЛЬНЕ ВІКНО УСПІШНОГО НАДСИЛАННЯ -->
+          <div id="form-success" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description" hidden>
+            <div class="modal__overlay"></div>
+            <div class="modal__content">
+              <h2 id="modal-title" class="modal__title">Дякуємо!</h2>
+              <p id="modal-description" class="modal__description">
+                Форма успішно пройшла клієнтську валідацію. Це демонстрація успішного надсилання.
+              </p>
+              <button type="button" class="modal__close">Закрити</button>
+            </div>
           </div>
 
         </div>
-
-        <!-- ПОВІДОМЛЕННЯ ПРО ПОМИЛКИ КАЛЬКУЛЯТОРА (лише один раз) -->
-        <div
-          class="form__full field__error"
-          id="calculator-error"
-          role="alert"
-          aria-live="polite"
-        ></div>
-
-        <!-- КОНТАКТНІ ДАНІ -->
-        <div class="form__full">
-          <h3 class="form__subtitle">Контактні дані</h3>
-          <p class="form__description">
-            Залиш свої контакти, щоб ми могли обговорити деталі подорожі.
-          </p>
-        </div>
-
-        <!-- Ім'я -->
-        <div class="form__full">
-          <label for="booking-name" class="field__label">
-            Твоє ім'я
-          </label>
-
-          <input
-            id="booking-name"
-            name="name"
-            type="text"
-            autocomplete="name"
-            required
-            placeholder="Як до тебе звертатися?"
-            class="field__control"
-            aria-describedby="name-error"
-          >
-
-          <span
-            id="name-error"
-            class="field__error"
-            aria-live="polite"
-          ></span>
-        </div>
-
-        <!-- Email -->
-        <div>
-          <label for="booking-email" class="field__label">
-            Електронна пошта
-          </label>
-
-          <input
-            id="booking-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            placeholder="name@example.com"
-            class="field__control"
-            aria-describedby="email-error"
-          >
-
-          <span
-            id="email-error"
-            class="field__error"
-            aria-live="polite"
-          ></span>
-        </div>
-
-        <!-- Телефон -->
-        <div>
-          <label for="booking-phone" class="field__label">
-            Номер телефону
-          </label>
-
-          <input
-            id="booking-phone"
-            name="phone"
-            type="tel"
-            autocomplete="tel"
-            required
-            maxlength="13"
-            pattern="^\+380\d{9}$"
-            placeholder="+380XXXXXXXXX"
-            class="field__control"
-            title="Введіть номер у форматі +380XXXXXXXXX"
-            aria-describedby="phone-error"
-          >
-
-          <span
-            id="phone-error"
-            class="field__error"
-            aria-live="polite"
-          ></span>
-        </div>
-
-        <!-- Повідомлення -->
-        <div class="form__full">
-          <label for="booking-message" class="field__label">
-            Який маршрут тебе цікавить?
-          </label>
-
-          <textarea
-            id="booking-message"
-            name="message"
-            rows="3"
-            placeholder="Наприклад, хочу піднятися на Говерлу..."
-            class="field__control"
-            aria-describedby="message-error"
-          ></textarea>
-
-          <span
-            id="message-error"
-            class="field__error"
-            aria-live="polite"
-          ></span>
-        </div>
-
-        <!-- ЗГОДА НА ОБРОБКУ ДАНИХ -->
-        <div class="form__full form__consent">
-          <input
-            id="booking-consent"
-            name="consent"
-            type="checkbox"
-            required
-            class="form__checkbox"
-            aria-describedby="consent-error"
-          >
-
-          <label
-            for="booking-consent"
-            class="form__consent-label"
-          >
-            Я погоджуюся на обробку персональних даних
-            та приймаю умови бронювання.
-          </label>
-
-          <span
-            id="consent-error"
-            class="field__error"
-            aria-live="polite"
-          ></span>
-        </div>
-
-        <!-- КНОПКА НАДСИЛАННЯ -->
-        <div class="form__full">
-          <button
-            type="submit"
-            class="btn btn--lg btn--block"
-          >
-            Надіслати заявку
-          </button>
-
-          <p class="form__note">
-            Надсилання форми через поштовий клієнт.
-            Для повноцінного онлайн-бронювання потрібне
-            підключення серверної обробки.
-          </p>
-        </div>
-
-      </form>
-
-      <!-- МОДАЛЬНЕ ВІКНО УСПІШНОГО НАДСИЛАННЯ -->
-      <div
-        id="form-success"
-        class="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        aria-describedby="modal-description"
-        hidden
-      >
-
-        <div class="modal__overlay"></div>
-
-        <div class="modal__content">
-          <h2 id="modal-title" class="modal__title">
-            Дякуємо!
-          </h2>
-
-          <p id="modal-description" class="modal__description">
-            Форма успішно пройшла клієнтську валідацію.
-            Це демонстрація успішного надсилання.
-          </p>
-
-          <button
-            type="button"
-            class="modal__close"
-          >
-            Закрити
-          </button>
-        </div>
-
       </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
+    </section>
 
   </main>
 
@@ -1094,7 +814,6 @@
 
       <nav aria-label="Навігація у футері">
         <h2 class="footer__title">Навігація</h2>
-
         <ul class="footer__list">
           <li><a href="#tours" class="footer__link">Тури</a></li>
           <li><a href="#media" class="footer__link">Відео</a></li>
@@ -1106,7 +825,6 @@
 
       <div>
         <h2 class="footer__title">Контакти</h2>
-
         <ul class="footer__list">
           <li><a href="mailto:info@example.com" class="footer__link">info@example.com</a></li>
           <li><a href="tel:+380000000000" class="footer__link">+380 00 000 00 00</a></li>
@@ -1116,11 +834,9 @@
           <a href="https://www.instagram.com/" aria-label="Instagram" class="social">
             <i class="fa-brands fa-instagram" aria-hidden="true"></i>
           </a>
-
           <a href="https://www.facebook.com/" aria-label="Facebook" class="social">
             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
           </a>
-
           <a href="https://t.me/" aria-label="Telegram" class="social">
             <i class="fa-brands fa-telegram" aria-hidden="true"></i>
           </a>
