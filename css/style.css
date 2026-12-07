@@ -292,7 +292,11 @@ button, input, textarea { font: inherit; color: inherit; }
   pointer-events: none;
 }
 
-<!-- Тут чувак спиною стоїть-->
+
+/* =========================================
+Тут чувак спиною стоїть
+   ========================================= */
+
 .hero__img {
   position: relative;
   width: 100%;
