@@ -613,12 +613,12 @@
                 aria-describedby="tour-error"
               >
                 <option value="" selected disabled>Оберіть тур</option>
-                <option value="hoverla" data-price="3500">Сходження на Говерлу — 3 500 грн за учасника</option>
-                <option value="petros" data-price="2800">Підйом на Петрос — 2 800 грн за учасника</option>
-                <option value="synevyr" data-price="2200">Мандрівка до Синевиру — 2 200 грн за учасника</option>
-                <option value="panoramas" data-price="900">Карпатські панорами — 900 грн за учасника</option>
-                <option value="gorgany" data-price="1600">Стежками Ґорґан — 1 600 грн за учасника</option>
-                <option value="mountains" data-price="1000">Відпочинок у горах — 1 000 грн за учасника</option>
+                <option value="hoverla" data-price="3500">Сходження на Говерлу — 3 500 грн / учасник / день</option>
+                <option value="petros" data-price="2800">Підйом на Петрос — 2 800 грн / учасник / день</option>
+                <option value="synevyr" data-price="2200">Мандрівка до Синевиру — 2 200 грн / учасник / день</option>
+                <option value="panoramas" data-price="900">Карпатські панорами — 900 грн / учасник / день</option>
+                <option value="gorgany" data-price="1600">Стежками Ґорґан — 1 600 грн / учасник / день</option>
+                <option value="mountains" data-price="1000">Відпочинок у горах — 1 000 грн / учасник / день</option>
               </select>
               <span id="tour-error" class="field__error" aria-live="polite"></span>
             </div>
@@ -644,7 +644,9 @@
 
             <!-- Кількість днів -->
             <div>
-              <label for="booking-days" class="field__label">Кількість днів (500 грн / день за гіда)</label>
+              <label for="booking-days" class="field__label">
+                Кількість днів (1000 грн/день)
+              </label>
               <input
                 id="booking-days"
                 name="days"
@@ -676,7 +678,7 @@
                 <div class="calculator__option">
                   <input id="booking-guide" name="guide" type="checkbox" value="yes" class="form__checkbox">
                   <label for="booking-guide">
-                    Обрати гіда <span>(+500 грн / день за гіда; 1 гід для 1–5 учасників, 2 гіди для 6–10)</span>
+                    Обрати гіда <span>(+500 грн за гіда на все замовлення; 1 гід для 1–5 учасників, 2 гіди для 6–10)</span>
                   </label>
                 </div>
 
@@ -695,7 +697,7 @@
               <p><span>Обраний тур:</span> <strong id="tour-result">—</strong></p>
               <p><span>Кількість учасників:</span> <strong id="participants-result">—</strong></p>
               <p><span>Кількість днів:</span> <strong id="days-result">—</strong></p>
-              <p><span>Базова вартість (ціна туру × учасники):</span> <strong id="base-result">—</strong></p>
+              <p><span>Базова вартість (ціна туру × учасники × дні):</span> <strong id="base-result">—</strong></p>
               <p><span>Кількість гідів:</span> <strong id="guides-result">—</strong></p>
               <p><span>Вартість гідів:</span> <strong id="guides-cost-result">—</strong></p>
               <p><span>Прокат спорядження:</span> <strong id="equipment-result">—</strong></p>

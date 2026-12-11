@@ -588,7 +588,7 @@
   }
 
   // Ціни
-  const GUIDE_PRICE_PER_DAY = 500;
+  const GUIDE_PRICE = 500;
   const EQUIPMENT_PRICE_PER_PERSON = 250;
   const TRANSFER_PRICE = 2000;
 
@@ -703,13 +703,13 @@
     }
 
     // 3. Базова вартість
-    const baseCost = tourPrice * participants;
+    const baseCost = tourPrice * participants * days;
 
     // 4. Сума знижки
     const discountAmount = baseCost * discountRate;
 
     // 5. Вартість гідів
-    const guidesCost = guides * days * GUIDE_PRICE_PER_DAY;
+    const guidesCost = guides * GUIDE_PRICE;
 
     // 6. Прокат спорядження
     const equipmentCost = equipmentInput.checked
@@ -746,7 +746,7 @@
     daysResult.textContent = days;
 
     baseResult.textContent =
-      `${formatPrice(tourPrice)} × ${participants} = ${formatPrice(baseCost)}`;
+      `${formatPrice(tourPrice)} × ${participants} × ${days} = ${formatPrice(baseCost)}`;
 
     guidesResult.textContent = guides || 'Не обрано';
     guidesCostResult.textContent = formatPrice(guidesCost);
