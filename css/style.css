@@ -237,22 +237,33 @@ button, input, textarea { font: inherit; color: inherit; }
    HERO
    (замість filter: blur() — radial-gradient: схожий вигляд, але без дорогого рендеру)
    ========================================= */
-.hero { position: relative; isolation: isolate; overflow: hidden; }
-.hero__bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom right, #022c22, #020617, #0f172a); }
-
-.hero__glow {
-  position: absolute;
-  top: -192px;
-  right: -192px;
-  z-index: -1;
-  width: 640px;
-  height: 640px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(5, 150, 105, .14) 0%, rgba(5, 150, 105, 0) 62%);
-  pointer-events: none;
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f1f5f9;
 }
 
-.hero__inner { display: grid; align-items: center; gap: 40px; padding-block: 56px; }
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: clamp(480px, 42vw, 680px);
+  padding-block: 56px;
+}
+
+.hero__content { max-width: 560px; }
+.hero .badge { border-color: rgba(5, 150, 105, .25); background: rgba(5, 150, 105, .1); color: #047857; }
 
 .badge {
   display: inline-flex;
@@ -270,7 +281,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .badge__dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--em-focus); }
 
 .hero__title {
-  color: var(--ink);
+  color: #0f172a;
   font-family: var(--heading);
   font-size: clamp(2rem, 1.2rem + 4vw, 3.75rem);
   font-weight: 800;
@@ -278,55 +289,11 @@ button, input, textarea { font: inherit; color: inherit; }
   letter-spacing: -.025em;
   overflow-wrap: break-word;
 }
-.hero__text { max-width: 576px; margin-top: 24px; font-size: 1rem; line-height: 1.9; }
+.hero__text { max-width: 576px; margin-top: 24px; color: #334155; font-size: 1rem; line-height: 1.9; }
 .hero__actions { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
 .hero__actions .btn { width: 100%; }
-
-.hero__media { position: relative; width: 100%; max-width: 640px; margin-inline: auto; }
-.hero__media::before {
-  content: "";
-  position: absolute;
-  inset: -40px;
-  border-radius: 48px;
-  background: radial-gradient(closest-side, rgba(16, 185, 129, .16), rgba(16, 185, 129, 0));
-  pointer-events: none;
-}
-
-
-/* =========================================
-Тут чувак спиною стоїть
-   ========================================= */
-
-.hero__img {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: 80% center;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
-}
-
-@media (min-width: 640px) {
-  .hero__img {
-    aspect-ratio: 16 / 9;
-    object-position: center;
-  }
-}
-
-
-.hero__caption {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  max-width: calc(100% - 32px);
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(2, 6, 23, .85);
-}
-.hero__caption-title { color: var(--ink); font-family: var(--heading); font-weight: 700; }
+.hero .btn--outline { border-color: #64748b; color: #0f172a; }
+.hero .btn--outline:hover { border-color: var(--em-focus); color: #047857; }
 
 /* =========================================
    СІТКИ Й КАРТКИ ТУРІВ
@@ -825,7 +792,7 @@ textarea.field__control::-webkit-scrollbar-thumb { background: var(--em); border
   .section { padding-block: 80px; }
   .section__head,
   .section__head--left { margin-bottom: 48px; }
-  .hero__inner { gap: 48px; padding-block: 80px; }
+  .hero__inner { padding-block: 80px; }
   .hero__text { font-size: 1.125rem; line-height: 2rem; }
   .hero__actions { flex-direction: row; margin-top: 36px; }
   .hero__actions .btn { width: auto; }
@@ -839,6 +806,12 @@ textarea.field__control::-webkit-scrollbar-thumb { background: var(--em); border
   .cta__card { padding: 48px; }
   .form { grid-template-columns: 1fr 1fr; margin-top: 36px; }
   .footer__grid { padding-block: 56px; }
+}
+
+@media (max-width: 767px) {
+  .hero { display: grid; grid-template-areas: "content" "image"; }
+  .hero__img { position: static; grid-area: image; height: auto; aspect-ratio: 16 / 9; }
+  .hero__inner { grid-area: content; min-height: 0; padding-block: 48px 40px; }
 }
 
 @media (min-width: 768px) {
@@ -856,8 +829,7 @@ textarea.field__control::-webkit-scrollbar-thumb { background: var(--em); border
   .nav { display: flex; }
   .nav-mobile { display: none; }
   .section { padding-block: 96px; }
-  .hero__inner { grid-template-columns: 1fr 1fr; padding-block: 128px; }
-  .hero__media { max-width: none; margin-inline: 0; }
+  .hero__inner { padding-block: 80px; }
   .grid { gap: 28px; }
   .grid--tours { grid-template-columns: repeat(3, 1fr); }
   .about { grid-template-columns: 1fr 1fr; }

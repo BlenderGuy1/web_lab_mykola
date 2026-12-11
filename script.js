@@ -534,21 +534,26 @@
   'use strict';
 
   // Поля введення
+  const tourInput = document.getElementById('booking-tour');
   const participantsInput = document.getElementById('booking-participants');
   const daysInput = document.getElementById('booking-days');
+  const guideInput = document.getElementById('booking-guide');
   const equipmentInput = document.getElementById('booking-equipment');
   const transferInput = document.getElementById('booking-transfer');
 
   // Поля для повідомлень про помилки
+  const tourError = document.getElementById('tour-error');
   const participantsError = document.getElementById('participants-error');
   const daysError = document.getElementById('days-error');
   const calculatorError = document.getElementById('calculator-error');
 
   // Поля для відображення результатів
+  const tourResult = document.getElementById('tour-result');
   const participantsResult = document.getElementById('participants-result');
   const daysResult = document.getElementById('days-result');
   const baseResult = document.getElementById('base-result');
   const guidesResult = document.getElementById('guides-result');
+  const guidesCostResult = document.getElementById('guides-cost-result');
   const equipmentResult = document.getElementById('equipment-result');
   const transferResult = document.getElementById('transfer-result');
   const discountResult = document.getElementById('discount-result');
@@ -556,16 +561,21 @@
 
   // Перевіряємо наявність усіх необхідних елементів
   const requiredElements = [
+    tourInput,
     participantsInput,
     daysInput,
+    guideInput,
     equipmentInput,
     transferInput,
+    tourError,
     participantsError,
     daysError,
+    tourResult,
     participantsResult,
     daysResult,
     baseResult,
     guidesResult,
+    guidesCostResult,
     equipmentResult,
     transferResult,
     discountResult,
@@ -578,8 +588,7 @@
   }
 
   // Ціни
-  const PRICE_PER_PERSON_PER_DAY = 800;
-  const GUIDE_PRICE_PER_DAY = 1500;
+  const GUIDE_PRICE_PER_DAY = 500;
   const EQUIPMENT_PRICE_PER_PERSON = 250;
   const TRANSFER_PRICE = 2000;
 
@@ -590,10 +599,12 @@
   // Очищення результатів
   function clearResults() {
     const outputs = [
+      tourResult,
       participantsResult,
       daysResult,
       baseResult,
       guidesResult,
+      guidesCostResult,
       equipmentResult,
       transferResult,
       discountResult,
@@ -607,6 +618,8 @@
 
   // Перевірка та розрахунок
   function calculateTour() {
+    const selectedTour = tourInput.selectedOptions[0];
+    const tourPrice = Number(selectedTour.dataset.price);
     const participantsValue = participantsInput.value.trim();
     const daysValue = daysInput.value.trim();
 
@@ -614,6 +627,16 @@
     const days = Number(daysValue);
 
     let isValid = true;
+
+    // Перевірка вибору туру
+    if (!tourInput.value || !Number.isFinite(tourPrice) || tourPrice <= 0) {
+      tourError.textContent = 'Оберіть тур зі списку.';
+      tourInput.setAttribute('aria-invalid', 'true');
+      isValid = false;
+    } else {
+      tourError.textContent = '';
+      tourInput.setAttribute('aria-invalid', 'false');
+    }
 
     // Перевірка учасників
     if (
@@ -666,7 +689,9 @@
     }
 
     // 1. Кількість гідів
-    const guides = participants <= 5 ? 1 : 2;
+    const guides = guideInput.checked
+      ? (participants <= 5 ? 1 : 2)
+      : 0;
 
     // 2. Групова знижка
     let discountRate = 0;
@@ -678,8 +703,7 @@
     }
 
     // 3. Базова вартість
-    const baseCost =
-      PRICE_PER_PERSON_PER_DAY * participants * days;
+    const baseCost = tourPrice * participants;
 
     // 4. Сума знижки
     const discountAmount = baseCost * discountRate;
@@ -717,13 +741,15 @@
     }
 
     // 9. Виведення результатів
+    tourResult.textContent = selectedTour.textContent;
     participantsResult.textContent = participants;
     daysResult.textContent = days;
 
     baseResult.textContent =
-      `800 × ${participants} × ${days} = ${formatPrice(baseCost)}`;
+      `${formatPrice(tourPrice)} × ${participants} = ${formatPrice(baseCost)}`;
 
-    guidesResult.textContent = guides;
+    guidesResult.textContent = guides || 'Не обрано';
+    guidesCostResult.textContent = formatPrice(guidesCost);
 
     equipmentResult.textContent = equipmentInput.checked ? '✓' : '—';
     transferResult.textContent = transferInput.checked ? '✓' : '—';
@@ -736,8 +762,18 @@
  
 
   // Перерахунок при виборі додаткових послуг
+  tourInput.addEventListener('change', calculateTour);
+  guideInput.addEventListener('change', calculateTour);
   equipmentInput.addEventListener('change', calculateTour);
   transferInput.addEventListener('change', calculateTour);
+
+  // Вибір туру з картки одразу оновлює калькулятор
+  document.querySelectorAll('[data-tour]').forEach(tourLink => {
+    tourLink.addEventListener('click', () => {
+      tourInput.value = tourLink.dataset.tour;
+      calculateTour();
+    });
+  });
 
   // Перерахунок після скидання форми
   const bookingForm = participantsInput.closest('form');

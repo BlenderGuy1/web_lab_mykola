@@ -66,17 +66,24 @@
 
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__bg"></div>
-      <div class="hero__glow"></div>
+      <img
+        src="assets/hero_bg.webp"
+        width="800"
+        height="450"
+        alt="Гірський краєвид Карпат із туристкою, яка планує маршрут на телефоні"
+        class="hero__img"
+        fetchpriority="high"
+        decoding="async"
+      >
 
       <div class="container hero__inner">
-        <div>
+        <div class="hero__content">
           <span class="badge">
             <span class="badge__dot" aria-hidden="true"></span>
             Твоя пригода починається тут
           </span>
 
-          <h1 id="hero-title" class="hero__title">Відкрий Карпати своїм маршрутом</h1>
+          <h1 id="hero-title" class="hero__title">Відкривай Карпати своїм маршрутом</h1>
 
           <p class="hero__text">
             Обирай вершину, складність і дату походу. Знаходь маршрут та досвідченого гіда для своєї наступної гірської пригоди.
@@ -91,14 +98,6 @@
               </svg>
               Дивитися відео
             </a>
-          </div>
-        </div>
-
-        <div class="hero__media">
-          <img src="assets/hero_bg.webp" width="800" height="450" alt="Гірський краєвид Карпат із туристкою, яка планує маршрут на телефоні" class="hero__img" fetchpriority="high" decoding="async">
-
-          <div class="hero__caption">
-            <p class="hero__caption-title">Карпати чекають</p>
           </div>
         </div>
       </div>
@@ -140,7 +139,7 @@
               <p class="card__text">Відкрий найвищу вершину України з досвідченим гідом.</p>
               <div class="card__footer">
                 <span class="price">3 500 ₴</span>
-                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+                <a href="#booking" class="btn btn--sm" data-tour="hoverla">Обрати тур</a>
               </div>
             </div>
           </article>
@@ -169,7 +168,7 @@
               <p class="card__text">Випробуй себе на мальовничому гірському маршруті.</p>
               <div class="card__footer">
                 <span class="price">2 800 ₴</span>
-                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+                <a href="#booking" class="btn btn--sm" data-tour="petros">Обрати тур</a>
               </div>
             </div>
           </article>
@@ -198,7 +197,7 @@
               <p class="card__text">Насолодись природою одного з найвідоміших озер Карпат.</p>
               <div class="card__footer">
                 <span class="price">2 200 ₴</span>
-                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+                <a href="#booking" class="btn btn--sm" data-tour="synevyr">Обрати тур</a>
               </div>
             </div>
           </article>
@@ -226,7 +225,7 @@
               <p class="card__text">Легкий маршрут із краєвидами на гірські хребти.</p>
               <div class="card__footer">
                 <span class="price">900 ₴</span>
-                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+                <a href="#booking" class="btn btn--sm" data-tour="panoramas">Обрати тур</a>
               </div>
             </div>
           </article>
@@ -254,7 +253,7 @@
               <p class="card__text">Досліди дикі стежки, ліси та кам'янисті вершини.</p>
               <div class="card__footer">
                 <span class="price">1 600 ₴</span>
-                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+                <a href="#booking" class="btn btn--sm" data-tour="gorgany">Обрати тур</a>
               </div>
             </div>
           </article>
@@ -282,7 +281,7 @@
               <p class="card__text">Спокійна прогулянка, свіже повітря та автентичні краєвиди.</p>
               <div class="card__footer">
                 <span class="price">1 000 ₴</span>
-                <a href="#booking" class="btn btn--sm">Обрати тур</a>
+                <a href="#booking" class="btn btn--sm" data-tour="mountains">Обрати тур</a>
               </div>
             </div>
           </article>
@@ -600,7 +599,28 @@
             <!-- ПАРАМЕТРИ ТУРУ -->
             <div class="form__full">
               <h3 class="form__subtitle">Параметри подорожі</h3>
-              <p class="form__description">Обери кількість учасників і тривалість походу.</p>
+              <p class="form__description">Обери тур, кількість учасників і тривалість походу.</p>
+            </div>
+
+            <!-- Вибір туру -->
+            <div class="form__full">
+              <label for="booking-tour" class="field__label">Тур</label>
+              <select
+                id="booking-tour"
+                name="tour"
+                class="field__control"
+                required
+                aria-describedby="tour-error"
+              >
+                <option value="" selected disabled>Оберіть тур</option>
+                <option value="hoverla" data-price="3500">Сходження на Говерлу — 3 500 грн за учасника</option>
+                <option value="petros" data-price="2800">Підйом на Петрос — 2 800 грн за учасника</option>
+                <option value="synevyr" data-price="2200">Мандрівка до Синевиру — 2 200 грн за учасника</option>
+                <option value="panoramas" data-price="900">Карпатські панорами — 900 грн за учасника</option>
+                <option value="gorgany" data-price="1600">Стежками Ґорґан — 1 600 грн за учасника</option>
+                <option value="mountains" data-price="1000">Відпочинок у горах — 1 000 грн за учасника</option>
+              </select>
+              <span id="tour-error" class="field__error" aria-live="polite"></span>
             </div>
 
             <!-- Кількість учасників -->
@@ -624,7 +644,7 @@
 
             <!-- Кількість днів -->
             <div>
-              <label for="booking-days" class="field__label">Кількість днів</label>
+              <label for="booking-days" class="field__label">Кількість днів (500 грн / день за гіда)</label>
               <input
                 id="booking-days"
                 name="days"
@@ -654,6 +674,13 @@
                 </div>
 
                 <div class="calculator__option">
+                  <input id="booking-guide" name="guide" type="checkbox" value="yes" class="form__checkbox">
+                  <label for="booking-guide">
+                    Обрати гіда <span>(+500 грн / день за гіда; 1 гід для 1–5 учасників, 2 гіди для 6–10)</span>
+                  </label>
+                </div>
+
+                <div class="calculator__option">
                   <input id="booking-transfer" name="transfer" type="checkbox" value="yes" class="form__checkbox">
                   <label for="booking-transfer">
                     Трансфер <span>(+2000 грн / група)</span>
@@ -665,10 +692,12 @@
             <!-- РЕЗУЛЬТАТ КАЛЬКУЛЯТОРА -->
             <div class="form__full calculator__result" id="calculator-result">
               <h3 class="form__subtitle">Результат розрахунку</h3>
+              <p><span>Обраний тур:</span> <strong id="tour-result">—</strong></p>
               <p><span>Кількість учасників:</span> <strong id="participants-result">—</strong></p>
               <p><span>Кількість днів:</span> <strong id="days-result">—</strong></p>
-              <p><span>Базова вартість (800 × N × D):</span> <strong id="base-result">—</strong></p>
+              <p><span>Базова вартість (ціна туру × учасники):</span> <strong id="base-result">—</strong></p>
               <p><span>Кількість гідів:</span> <strong id="guides-result">—</strong></p>
+              <p><span>Вартість гідів:</span> <strong id="guides-cost-result">—</strong></p>
               <p><span>Прокат спорядження:</span> <strong id="equipment-result">—</strong></p>
               <p><span>Трансфер:</span> <strong id="transfer-result">—</strong></p>
               <p><span>Знижка:</span> <strong id="discount-result">—</strong></p>
@@ -741,7 +770,7 @@
 
             <!-- Повідомлення -->
             <div class="form__full">
-              <label for="booking-message" class="field__label">Який маршрут тебе цікавить?</label>
+              <label for="booking-message" class="field__label">Маєш ще питання?</label>
               <textarea
                 id="booking-message"
                 name="message"
